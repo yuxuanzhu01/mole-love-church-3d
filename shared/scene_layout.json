@@ -9,12 +9,12 @@
       "id": "plaza",
       "title": "爱心教堂广场",
       "subtitle": "无缝开放庄园 · 2-5",
-      "bounds": { "minX": -18.8, "maxX": 24.2, "minZ": -15.4, "maxZ": 13.0 },
+      "bounds": { "minX": -25.8, "maxX": 30.8, "minZ": -20.4, "maxZ": 13.4 },
       "spawn": { "x": 0.0, "y": 0.0, "z": 4.5, "yaw": 0.0 },
       "cameraDefault": { "pos": [0.0, 9.5, 22.0], "target": [0.0, 1.8, -1.5] },
       "bridge": {
-        "minX": 17.8,
-        "maxX": 23.6,
+        "minX": 24.2,
+        "maxX": 30.0,
         "minZ": -0.2,
         "maxZ": 2.8,
         "westY": 0.35,
@@ -29,13 +29,13 @@
           "subtitle": "SMC 警官总部 · 44",
           "bgmScene": "police",
           "cutawayName": "cutaway_police",
-          "minX": -17.4, "maxX": -11.6,
-          "minZ": -14.2, "maxZ": -6.2,
-          "minY": 0.5, "maxY": 5.5,
+          "minX": -24.8, "maxX": -16.6,
+          "minZ": -16.8, "maxZ": -6.2,
+          "minY": 0.5, "maxY": 5.85,
           "floorY": 0.90,
-          "door": { "name": "anim_door_police", "hingeSide": "left", "x": -14.2, "y": 0.90, "z": -6.2, "radius": 2.6, "openDir": 1 },
-          "lightPos": [-14.5, 4.2, -10.2],
-          "spawn": { "x": -14.2, "y": 0.90, "z": -8.2, "yaw": 3.14 }
+          "door": { "name": "anim_door_police", "hingeSide": "left", "x": -20.4, "y": 0.90, "z": -6.2, "radius": 2.8, "openDir": 1 },
+          "lightPos": [-20.7, 4.5, -11.5],
+          "spawn": { "x": -20.4, "y": 0.90, "z": -9.8, "yaw": 3.14 }
         },
         {
           "id": "press",
@@ -43,13 +43,13 @@
           "subtitle": "《摩尔时报》编辑部 · 45",
           "bgmScene": "press",
           "cutawayName": "cutaway_press",
-          "minX": -11.2, "maxX": -5.8,
-          "minZ": -15.2, "maxZ": -8.4,
-          "minY": 2.8, "maxY": 7.4,
+          "minX": -16.0, "maxX": -8.4,
+          "minZ": -18.0, "maxZ": -8.4,
+          "minY": 2.8, "maxY": 7.7,
           "floorY": 3.20,
-          "door": { "name": "anim_door_press", "hingeSide": "left", "x": -8.5, "y": 3.20, "z": -8.4, "radius": 2.5, "openDir": 1 },
-          "lightPos": [-8.5, 6.0, -11.8],
-          "spawn": { "x": -8.5, "y": 3.20, "z": -10.0, "yaw": 3.14 }
+          "door": { "name": "anim_door_press", "hingeSide": "left", "x": -12.2, "y": 3.20, "z": -8.4, "radius": 2.6, "openDir": 1 },
+          "lightPos": [-12.2, 6.4, -13.2],
+          "spawn": { "x": -12.2, "y": 3.20, "z": -11.4, "yaw": 3.14 }
         },
         {
           "id": "guide",
@@ -57,13 +57,13 @@
           "subtitle": "热心向导集章大厅 · 46",
           "bgmScene": "guide",
           "cutawayName": "cutaway_guide",
-          "minX": -5.4, "maxX": -0.6,
-          "minZ": -14.0, "maxZ": -7.0,
-          "minY": 0.5, "maxY": 5.2,
+          "minX": -7.6, "maxX": -0.4,
+          "minZ": -16.8, "maxZ": -7.0,
+          "minY": 0.5, "maxY": 5.4,
           "floorY": 0.90,
-          "door": { "name": "anim_door_guide_L", "hingeSide": "left", "x": -3.0, "y": 0.90, "z": -7.0, "radius": 2.6, "openDir": 1 },
-          "lightPos": [-3.0, 3.8, -10.5],
-          "spawn": { "x": -3.0, "y": 0.90, "z": -8.5, "yaw": 3.14 }
+          "door": { "name": "anim_door_guide_L", "hingeSide": "left", "x": -4.0, "y": 0.90, "z": -7.0, "radius": 2.8, "openDir": 1 },
+          "lightPos": [-4.0, 4.1, -11.9],
+          "spawn": { "x": -4.0, "y": 0.90, "z": -9.8, "yaw": 3.14 }
         },
         {
           "id": "church",
@@ -71,13 +71,13 @@
           "subtitle": "克劳神父祈福圣殿 · 18",
           "bgmScene": "church",
           "cutawayName": "cutaway_church",
-          "minX": 8.8, "maxX": 16.4,
-          "minZ": -14.8, "maxZ": -4.4,
-          "minY": 0.0, "maxY": 6.2,
+          "minX": 11.6, "maxX": 22.8,
+          "minZ": -20.0, "maxZ": -4.4,
+          "minY": 0.0, "maxY": 6.8,
           "floorY": 0.35,
-          "door": { "name": "anim_door_church_L", "hingeSide": "left", "x": 12.6, "y": 0.35, "z": -4.4, "radius": 3.0, "openDir": 1 },
-          "lightPos": [12.6, 4.6, -9.6],
-          "spawn": { "x": 12.6, "y": 0.35, "z": -6.5, "yaw": 3.14 }
+          "door": { "name": "anim_door_church_L", "hingeSide": "left", "x": 17.2, "y": 0.35, "z": -4.4, "radius": 3.2, "openDir": 1 },
+          "lightPos": [17.2, 5.2, -12.2],
+          "spawn": { "x": 17.2, "y": 0.35, "z": -7.2, "yaw": 3.14 }
         }
       ],
       "doors": [
@@ -85,9 +85,9 @@
           "name": "anim_door_police",
           "zoneId": "police",
           "hingeSide": "left",
-          "hingePos": [-15.05, 0.90, -6.2],
-          "x": -14.2, "y": 0.90, "z": -6.2,
-          "radius": 2.6,
+          "hingePos": [-21.35, 0.90, -6.2],
+          "x": -20.4, "y": 0.90, "z": -6.2,
+          "radius": 2.8,
           "openDir": 1,
           "maxAngle": 1.48
         },
@@ -95,9 +95,9 @@
           "name": "anim_door_press",
           "zoneId": "press",
           "hingeSide": "left",
-          "hingePos": [-9.30, 3.20, -8.4],
-          "x": -8.5, "y": 3.20, "z": -8.4,
-          "radius": 2.5,
+          "hingePos": [-13.10, 3.20, -8.4],
+          "x": -12.2, "y": 3.20, "z": -8.4,
+          "radius": 2.6,
           "openDir": 1,
           "maxAngle": 1.48
         },
@@ -105,9 +105,9 @@
           "name": "anim_door_guide_L",
           "zoneId": "guide",
           "hingeSide": "left",
-          "hingePos": [-3.92, 0.90, -7.0],
-          "x": -3.0, "y": 0.90, "z": -7.0,
-          "radius": 2.6,
+          "hingePos": [-5.06, 0.90, -7.0],
+          "x": -4.0, "y": 0.90, "z": -7.0,
+          "radius": 2.8,
           "openDir": 1,
           "maxAngle": 1.48
         },
@@ -115,9 +115,9 @@
           "name": "anim_door_guide_R",
           "zoneId": "guide",
           "hingeSide": "right",
-          "hingePos": [-2.08, 0.90, -7.0],
-          "x": -3.0, "y": 0.90, "z": -7.0,
-          "radius": 2.6,
+          "hingePos": [-2.94, 0.90, -7.0],
+          "x": -4.0, "y": 0.90, "z": -7.0,
+          "radius": 2.8,
           "openDir": -1,
           "maxAngle": 1.48
         },
@@ -125,9 +125,9 @@
           "name": "anim_door_church_L",
           "zoneId": "church",
           "hingeSide": "left",
-          "hingePos": [11.55, 0.35, -4.4],
-          "x": 12.6, "y": 0.35, "z": -4.4,
-          "radius": 3.0,
+          "hingePos": [15.90, 0.35, -4.4],
+          "x": 17.2, "y": 0.35, "z": -4.4,
+          "radius": 3.2,
           "openDir": 1,
           "maxAngle": 1.48
         },
@@ -135,9 +135,9 @@
           "name": "anim_door_church_R",
           "zoneId": "church",
           "hingeSide": "right",
-          "hingePos": [13.65, 0.35, -4.4],
-          "x": 12.6, "y": 0.35, "z": -4.4,
-          "radius": 3.0,
+          "hingePos": [18.50, 0.35, -4.4],
+          "x": 17.2, "y": 0.35, "z": -4.4,
+          "radius": 3.2,
           "openDir": -1,
           "maxAngle": 1.48
         }
@@ -158,7 +158,7 @@
           "type": "bank",
           "label": "摩尔银行 ATM · 领取摩尔豆",
           "shortLabel": "摩尔银行",
-          "x": 2.4, "y": 0.90, "z": -5.8, "radius": 2.2,
+          "x": 3.5, "y": 0.90, "z": -6.4, "radius": 2.3,
           "markerY": 2.9
         },
         {
@@ -166,7 +166,7 @@
           "type": "clinic",
           "label": "爱心救治室 · 关爱拉姆",
           "shortLabel": "救治室",
-          "x": 7.0, "y": 0.35, "z": -2.8, "radius": 2.0,
+          "x": 9.3, "y": 0.35, "z": -2.9, "radius": 2.1,
           "markerY": 2.6
         },
         {
@@ -192,8 +192,8 @@
           "zoneId": "church",
           "label": "在圣坛献上星愿祈祷",
           "shortLabel": "圣坛许愿",
-          "x": 12.6, "y": 0.90, "z": -11.4, "radius": 2.4,
-          "markerY": 2.8
+          "x": 17.2, "y": 0.90, "z": -15.3, "radius": 2.6,
+          "markerY": 2.9
         },
         {
           "id": "police_board",
@@ -202,8 +202,8 @@
           "zoneId": "police",
           "label": "查看警署公告栏与值班表",
           "shortLabel": "公告栏",
-          "x": -12.75, "y": 0.90, "z": -9.20, "radius": 2.2,
-          "markerY": 3.1
+          "x": -18.0, "y": 0.90, "z": -10.0, "radius": 2.3,
+          "markerY": 3.2
         },
         {
           "id": "mushroom_board",
@@ -212,79 +212,79 @@
           "zoneId": "guide",
           "label": "查看热心蘑菇板",
           "shortLabel": "蘑菇板",
-          "x": -3.15, "y": 1.45, "z": -12.40, "radius": 2.3,
-          "markerY": 3.2
+          "x": -4.70, "y": 1.45, "z": -14.70, "radius": 2.5,
+          "markerY": 3.3
         }
       ],
       "buildings": {
-        "police": { "x": -14.5, "y": 0.90, "z": -10.2, "rotY": 0.0 },
-        "press": { "x": -8.5, "y": 3.20, "z": -11.8, "rotY": 0.0 },
-        "guide": { "x": -3.0, "y": 0.90, "z": -10.5, "rotY": 0.0 },
-        "bank": { "x": 2.4, "y": 0.90, "z": -9.0, "rotY": 0.0 },
-        "clinic": { "x": 7.0, "y": 0.35, "z": -5.2, "rotY": 0.0 },
-        "church": { "x": 12.6, "y": 0.35, "z": -9.6, "rotY": 0.0 },
+        "police": { "x": -20.7, "y": 0.90, "z": -11.5, "rotY": 0.0 },
+        "press": { "x": -12.2, "y": 3.20, "z": -13.2, "rotY": 0.0 },
+        "guide": { "x": -4.0, "y": 0.90, "z": -11.9, "rotY": 0.0 },
+        "bank": { "x": 3.5, "y": 0.90, "z": -9.8, "rotY": 0.0 },
+        "clinic": { "x": 9.3, "y": 0.35, "z": -5.4, "rotY": 0.0 },
+        "church": { "x": 17.2, "y": 0.35, "z": -12.2, "rotY": 0.0 },
         "pool": { "x": -9.6, "y": 0.0, "z": 8.0 },
         "pumpkin": { "x": 8.6, "y": 0.0, "z": 8.2 },
-        "bridge": { "x": 20.7, "y": 1.05, "z": 1.3 }
+        "bridge": { "x": 27.1, "y": 1.05, "z": 1.3 }
       },
       "colliders": [
-        { "type": "aabb", "minX": -17.6, "maxX": -15.08, "minZ": -6.45, "maxZ": -5.95 },
-        { "type": "aabb", "minX": -13.32, "maxX": -11.4, "minZ": -6.45, "maxZ": -5.95 },
-        { "type": "aabb", "minX": -17.65, "maxX": -17.18, "minZ": -14.45, "maxZ": -5.95 },
-        { "type": "aabb", "minX": -11.82, "maxX": -11.35, "minZ": -14.45, "maxZ": -5.95 },
-        { "type": "aabb", "minX": -17.65, "maxX": -11.35, "minZ": -14.45, "maxZ": -13.98 },
-        { "type": "aabb", "minX": -14.45, "maxX": -12.35, "minZ": -11.88, "maxZ": -10.92 },
-        { "type": "aabb", "minX": -17.20, "maxX": -15.30, "minZ": -11.15, "maxZ": -8.85 },
-        { "type": "aabb", "minX": -12.65, "maxX": -11.75, "minZ": -10.65, "maxZ": -7.75 },
-        { "type": "aabb", "minX": -16.25, "maxX": -15.25, "minZ": -13.95, "maxZ": -13.15 },
+        { "type": "aabb", "minX": -25.0, "maxX": -21.38, "minZ": -6.45, "maxZ": -5.95 },
+        { "type": "aabb", "minX": -19.42, "maxX": -16.4, "minZ": -6.45, "maxZ": -5.95 },
+        { "type": "aabb", "minX": -25.05, "maxX": -24.58, "minZ": -17.05, "maxZ": -5.95 },
+        { "type": "aabb", "minX": -16.82, "maxX": -16.35, "minZ": -17.05, "maxZ": -5.95 },
+        { "type": "aabb", "minX": -25.05, "maxX": -16.35, "minZ": -17.05, "maxZ": -16.58 },
+        { "type": "aabb", "minX": -20.48, "maxX": -17.92, "minZ": -13.72, "maxZ": -12.68 },
+        { "type": "aabb", "minX": -24.55, "maxX": -22.35, "minZ": -12.82, "maxZ": -9.98 },
+        { "type": "aabb", "minX": -17.68, "maxX": -16.76, "minZ": -11.65, "maxZ": -8.35 },
+        { "type": "aabb", "minX": -23.78, "maxX": -22.62, "minZ": -16.55, "maxZ": -15.65 },
 
-        { "type": "aabb", "minX": -11.35, "maxX": -7.42, "minZ": -5.85, "maxZ": -5.45 },
-        { "type": "aabb", "minX": -11.40, "maxX": -9.32, "minZ": -8.62, "maxZ": -8.18 },
-        { "type": "aabb", "minX": -7.68, "maxX": -5.60, "minZ": -8.62, "maxZ": -8.18 },
-        { "type": "aabb", "minX": -11.42, "maxX": -11.00, "minZ": -15.42, "maxZ": -5.50 },
-        { "type": "aabb", "minX": -6.00, "maxX": -5.58, "minZ": -15.42, "maxZ": -8.18 },
-        { "type": "aabb", "minX": -11.42, "maxX": -5.58, "minZ": -15.42, "maxZ": -14.98 },
-        { "type": "aabb", "minX": -9.68, "maxX": -8.02, "minZ": -12.28, "maxZ": -10.92 },
-        { "type": "aabb", "minX": -7.90, "maxX": -6.30, "minZ": -12.95, "maxZ": -12.15 },
-        { "type": "aabb", "minX": -10.95, "maxX": -8.55, "minZ": -15.10, "maxZ": -14.25 },
+        { "type": "aabb", "minX": -16.15, "maxX": -10.22, "minZ": -5.85, "maxZ": -5.45 },
+        { "type": "aabb", "minX": -16.20, "maxX": -13.12, "minZ": -8.62, "maxZ": -8.18 },
+        { "type": "aabb", "minX": -11.28, "maxX": -8.20, "minZ": -8.62, "maxZ": -8.18 },
+        { "type": "aabb", "minX": -16.22, "maxX": -15.80, "minZ": -18.22, "maxZ": -5.50 },
+        { "type": "aabb", "minX": -8.60, "maxX": -8.18, "minZ": -18.22, "maxZ": -8.18 },
+        { "type": "aabb", "minX": -16.22, "maxX": -8.18, "minZ": -18.22, "maxZ": -17.78 },
+        { "type": "aabb", "minX": -13.52, "maxX": -11.48, "minZ": -13.98, "maxZ": -12.42 },
+        { "type": "aabb", "minX": -11.12, "maxX": -9.08, "minZ": -15.16, "maxZ": -14.24 },
+        { "type": "aabb", "minX": -15.55, "maxX": -12.65, "minZ": -17.90, "maxZ": -17.00 },
 
-        { "type": "aabb", "minX": -5.60, "maxX": -3.92, "minZ": -7.22, "maxZ": -6.78 },
-        { "type": "aabb", "minX": -2.08, "maxX": -0.40, "minZ": -7.22, "maxZ": -6.78 },
-        { "type": "aabb", "minX": -5.62, "maxX": -5.20, "minZ": -14.22, "maxZ": -6.78 },
-        { "type": "aabb", "minX": -0.80, "maxX": -0.38, "minZ": -14.22, "maxZ": -6.78 },
-        { "type": "aabb", "minX": -5.62, "maxX": -0.38, "minZ": -14.22, "maxZ": -13.78 },
-        { "type": "aabb", "minX": -2.05, "maxX": -0.75, "minZ": -11.58, "maxZ": -10.82 },
-        { "type": "aabb", "minX": -5.30, "maxX": -4.45, "minZ": -11.65, "maxZ": -7.55 },
-        { "type": "circle", "x": -1.30, "z": -8.50, "r": 0.48 },
+        { "type": "aabb", "minX": -7.80, "maxX": -5.06, "minZ": -7.22, "maxZ": -6.78 },
+        { "type": "aabb", "minX": -2.94, "maxX": -0.20, "minZ": -7.22, "maxZ": -6.78 },
+        { "type": "aabb", "minX": -7.82, "maxX": -7.40, "minZ": -17.02, "maxZ": -6.78 },
+        { "type": "aabb", "minX": -0.60, "maxX": -0.18, "minZ": -17.02, "maxZ": -6.78 },
+        { "type": "aabb", "minX": -7.82, "maxX": -0.18, "minZ": -17.02, "maxZ": -16.58 },
+        { "type": "aabb", "minX": -2.55, "maxX": -0.75, "minZ": -13.42, "maxZ": -12.58 },
+        { "type": "aabb", "minX": -7.45, "maxX": -6.58, "minZ": -13.15, "maxZ": -8.00 },
+        { "type": "circle", "x": -1.45, "z": -9.20, "r": 0.48 },
 
-        { "type": "aabb", "minX": -0.15, "maxX": 4.95, "minZ": -11.15, "maxZ": -6.85 },
-        { "type": "aabb", "minX": 5.65, "maxX": 8.35, "minZ": -6.60, "maxZ": -3.80 },
+        { "type": "aabb", "minX": 0.70, "maxX": 6.30, "minZ": -12.10, "maxZ": -7.50 },
+        { "type": "aabb", "minX": 7.95, "maxX": 10.65, "minZ": -6.80, "maxZ": -4.00 },
 
-        { "type": "aabb", "minX": 8.55, "maxX": 11.52, "minZ": -4.65, "maxZ": -4.15 },
-        { "type": "aabb", "minX": 13.68, "maxX": 16.65, "minZ": -4.65, "maxZ": -4.15 },
-        { "type": "aabb", "minX": 8.55, "maxX": 9.02, "minZ": -15.05, "maxZ": -4.15 },
-        { "type": "aabb", "minX": 16.18, "maxX": 16.65, "minZ": -15.05, "maxZ": -4.15 },
-        { "type": "aabb", "minX": 16.55, "maxX": 18.00, "minZ": -6.70, "maxZ": -4.40 },
-        { "type": "aabb", "minX": 8.55, "maxX": 16.65, "minZ": -15.05, "maxZ": -14.55 },
-        { "type": "aabb", "minX": 9.25, "maxX": 11.42, "minZ": -9.35, "maxZ": -5.85 },
-        { "type": "aabb", "minX": 13.78, "maxX": 15.95, "minZ": -9.35, "maxZ": -5.85 },
-        { "type": "aabb", "minX": 11.55, "maxX": 13.65, "minZ": -13.00, "maxZ": -11.90 },
-        { "type": "aabb", "minX": 13.90, "maxX": 14.95, "minZ": -13.45, "maxZ": -12.65 },
+        { "type": "aabb", "minX": 11.35, "maxX": 15.88, "minZ": -4.65, "maxZ": -4.15 },
+        { "type": "aabb", "minX": 18.52, "maxX": 23.05, "minZ": -4.65, "maxZ": -4.15 },
+        { "type": "aabb", "minX": 11.35, "maxX": 11.82, "minZ": -20.25, "maxZ": -4.15 },
+        { "type": "aabb", "minX": 22.58, "maxX": 23.05, "minZ": -20.25, "maxZ": -4.15 },
+        { "type": "aabb", "minX": 22.90, "maxX": 24.35, "minZ": -6.75, "maxZ": -4.45 },
+        { "type": "aabb", "minX": 11.35, "maxX": 23.05, "minZ": -20.25, "maxZ": -19.75 },
+        { "type": "aabb", "minX": 12.42, "maxX": 15.08, "minZ": -10.58, "maxZ": -6.02 },
+        { "type": "aabb", "minX": 19.32, "maxX": 21.98, "minZ": -10.58, "maxZ": -6.02 },
+        { "type": "aabb", "minX": 15.92, "maxX": 18.48, "minZ": -17.46, "maxZ": -16.24 },
+        { "type": "aabb", "minX": 18.92, "maxX": 19.98, "minZ": -17.85, "maxZ": -17.05 },
 
-        { "type": "aabb", "minX": -18.8, "maxX": -11.8, "minZ": -1.5, "maxZ": -0.9 },
-        { "type": "aabb", "minX": 4.2, "maxX": 5.5, "minZ": -1.5, "maxZ": -0.9 },
-        { "type": "aabb", "minX": 5.5, "maxX": 8.1, "minZ": 2.3, "maxZ": 2.9 },
-        { "type": "aabb", "minX": 14.6, "maxX": 17.85, "minZ": 2.3, "maxZ": 2.9 },
-        { "type": "aabb", "minX": 18.0, "maxX": 24.5, "minZ": 2.78, "maxZ": 13.5 },
-        { "type": "aabb", "minX": 18.0, "maxX": 24.5, "minZ": -15.5, "maxZ": -0.18 },
+        { "type": "aabb", "minX": -25.8, "maxX": -17.4, "minZ": -1.5, "maxZ": -0.9 },
+        { "type": "aabb", "minX": 6.0, "maxX": 7.6, "minZ": -1.5, "maxZ": -0.9 },
+        { "type": "aabb", "minX": 7.6, "maxX": 12.35, "minZ": 2.3, "maxZ": 2.9 },
+        { "type": "aabb", "minX": 22.05, "maxX": 24.25, "minZ": 2.3, "maxZ": 2.9 },
+        { "type": "aabb", "minX": 24.4, "maxX": 30.9, "minZ": 2.78, "maxZ": 13.8 },
+        { "type": "aabb", "minX": 24.4, "maxX": 30.9, "minZ": -20.8, "maxZ": -0.18 },
 
         { "type": "circle", "x": -10.1, "z": 8.2, "r": 3.5 },
         { "type": "circle", "x": -6.5, "z": 9.1, "r": 2.3 },
         { "type": "circle", "x": 8.6, "z": 8.2, "r": 2.0 },
         { "type": "circle", "x": -1.6, "z": 7.6, "r": 0.9 },
-        { "type": "circle", "x": 4.4, "z": 2.0, "r": 0.9 },
-        { "type": "circle", "x": -18.4, "z": 1.8, "r": 1.3 },
-        { "type": "circle", "x": -17.8, "z": 7.8, "r": 1.3 }
+        { "type": "circle", "x": 4.8, "z": 2.2, "r": 0.9 },
+        { "type": "circle", "x": -25.2, "z": 1.8, "r": 1.3 },
+        { "type": "circle", "x": -24.4, "z": 7.8, "r": 1.3 }
       ],
       "npcs": [
         {
@@ -292,8 +292,8 @@
           "name": "克劳神父",
           "role": "爱心教堂神父 · 拉姆守护者",
           "zoneId": "church",
-          "x": 11.45, "y": 0.90, "z": -12.15, "yaw": 0.35,
-          "interactRadius": 2.4,
+          "x": 15.75, "y": 0.90, "z": -16.35, "yaw": 0.35,
+          "interactRadius": 2.6,
           "stampId": "stamp_claw"
         },
         {
@@ -301,8 +301,8 @@
           "name": "艾尔警官",
           "role": "摩尔警署警长 · SMC 警察",
           "zoneId": "police",
-          "x": -13.4, "y": 1.25, "z": -12.50, "yaw": 0.0,
-          "interactRadius": 2.8,
+          "x": -19.2, "y": 1.25, "z": -14.55, "yaw": 0.0,
+          "interactRadius": 3.0,
           "stampId": "stamp_aier"
         },
         {
@@ -310,8 +310,8 @@
           "name": "艾米记者",
           "role": "摩尔报社首席记者",
           "zoneId": "press",
-          "x": -9.95, "y": 3.20, "z": -10.80, "yaw": 0.45,
-          "interactRadius": 2.4,
+          "x": -14.35, "y": 3.20, "z": -11.80, "yaw": 0.45,
+          "interactRadius": 2.6,
           "stampId": "stamp_amy"
         },
         {
@@ -319,8 +319,8 @@
           "name": "兔兔主编",
           "role": "《摩尔时报》总编辑",
           "zoneId": "press",
-          "x": -7.10, "y": 3.55, "z": -13.55, "yaw": 0.0,
-          "interactRadius": 2.6,
+          "x": -10.10, "y": 3.55, "z": -15.90, "yaw": 0.0,
+          "interactRadius": 2.8,
           "stampId": "stamp_tutu"
         },
         {
@@ -328,8 +328,8 @@
           "name": "杰西向导",
           "role": "摩尔向导社主任",
           "zoneId": "guide",
-          "x": -1.40, "y": 1.30, "z": -12.25, "yaw": -0.25,
-          "interactRadius": 2.6,
+          "x": -1.65, "y": 1.30, "z": -14.25, "yaw": -0.25,
+          "interactRadius": 2.8,
           "stampId": "stamp_jessie"
         }
       ]
@@ -338,25 +338,25 @@
       "id": "church",
       "title": "爱心教堂",
       "subtitle": "克劳神父祈福圣殿 · 18",
-      "targetSpawn": { "x": 12.6, "y": 0.35, "z": -6.5, "yaw": 3.14 }
+      "targetSpawn": { "x": 17.2, "y": 0.35, "z": -7.2, "yaw": 3.14 }
     },
     "police": {
       "id": "police",
       "title": "摩尔庄园警署",
       "subtitle": "SMC 警官总部 · 44",
-      "targetSpawn": { "x": -14.2, "y": 0.90, "z": -8.2, "yaw": 3.14 }
+      "targetSpawn": { "x": -20.4, "y": 0.90, "z": -9.8, "yaw": 3.14 }
     },
     "press": {
       "id": "press",
       "title": "摩尔报社",
       "subtitle": "《摩尔时报》编辑部 · 45",
-      "targetSpawn": { "x": -8.5, "y": 3.20, "z": -10.0, "yaw": 3.14 }
+      "targetSpawn": { "x": -12.2, "y": 3.20, "z": -11.4, "yaw": 3.14 }
     },
     "guide": {
       "id": "guide",
       "title": "爱心向导社",
       "subtitle": "热心向导集章大厅 · 46",
-      "targetSpawn": { "x": -3.0, "y": 0.90, "z": -8.5, "yaw": 3.14 }
+      "targetSpawn": { "x": -4.0, "y": 0.90, "z": -9.8, "yaw": 3.14 }
     }
   }
 }

@@ -654,24 +654,24 @@ export function createWorld(container, callbacksOrLabelFn) {
     var gr = seededRand(2026);
     // Strict lawn-only regions matching exact GrassBright patches in plaza.glb (ZERO cobble overlap!)
     var regions = [
-      // 1. Terrace left green lawn (x: -18.7..-14.5, z: -5.4..-1.6)
-      { x0: -18.4, x1: -14.8, z0: -5.1, z1: -1.8, yFixed: 0.92, n: 150 },
-      // 2. Terrace mid green lawn (x: -12.7..-8.5, z: -3.7..-1.3)
-      { x0: -12.4, x1: -8.8, z0: -3.4, z1: -1.55, yFixed: 0.92, n: 120 },
-      // 3. Terrace front step green strip (x: -17.5..-12.5, z: -0.95..0.05)
-      { x0: -17.4, x1: -12.6, z0: -0.88, z1: -0.02, yFixed: 0.50, n: 85 },
-      // 4. East meadow lush lawn across the wooden arch bridge (x: 24.25..31.75, z: -7.7..10.3)
-      { x0: 24.4, x1: 31.4, z0: -7.4, z1: 10.0, yFixed: 0.26, n: 340, skipBridgeLanding: true },
+      // 1. Terrace left green lawn (x: -25.6..-21.0, z: -5.4..-1.6)
+      { x0: -25.3, x1: -21.3, z0: -5.1, z1: -1.8, yFixed: 0.92, n: 160 },
+      // 2. Terrace mid green lawn (x: -18.0..-11.4, z: -3.8..-1.4)
+      { x0: -17.7, x1: -11.7, z0: -3.5, z1: -1.55, yFixed: 0.92, n: 150 },
+      // 3. Terrace front step green strip (x: -24.8..-17.8, z: -0.95..0.05)
+      { x0: -24.6, x1: -18.0, z0: -0.88, z1: -0.02, yFixed: 0.50, n: 100 },
+      // 4. East meadow lush lawn across the wooden arch bridge (x: 30.65..38.15, z: -7.7..10.3)
+      { x0: 30.8, x1: 37.8, z0: -7.4, z1: 10.0, yFixed: 0.26, n: 340, skipBridgeLanding: true },
       // 5. South green lawn verge right outside the plaza cobble border before the wheat fields
-      { x0: -19.0, x1: 18.2, z0: 14.3, z1: 16.0, yFixed: 0.0, n: 210 },
+      { x0: -26.0, x1: 24.4, z0: 14.3, z1: 16.0, yFixed: 0.0, n: 260 },
     ];
 
     // Add a lush south green grass verge plane right outside the plaza edge so grass sits on green turf
     var vergeMat = new THREE.MeshStandardMaterial({ color: 0x4b9432, roughness: 0.9, envMapIntensity: TOD_PRESETS.day.envInt });
     allPbrMats.push(vergeMat);
-    var vergeMesh = new THREE.Mesh(new THREE.PlaneGeometry(42.0, 2.4), vergeMat);
+    var vergeMesh = new THREE.Mesh(new THREE.PlaneGeometry(56.0, 2.4), vergeMat);
     vergeMesh.rotation.x = -Math.PI / 2;
-    vergeMesh.position.set(-0.4, -0.01, 15.2);
+    vergeMesh.position.set(-0.9, -0.01, 15.2);
     vergeMesh.receiveShadow = true;
     grassRoot.add(vergeMesh);
 
@@ -680,8 +680,8 @@ export function createWorld(container, callbacksOrLabelFn) {
       for (var k = 0; k < rg.n; k++) {
         var gx = rg.x0 + gr() * (rg.x1 - rg.x0);
         var gz = rg.z0 + gr() * (rg.z1 - rg.z0);
-        if (rg.skipBridgeLanding && gx >= 23.1 && gx <= 25.9 && gz >= -1.1 && gz <= 3.7) continue;
-        if (gx >= -15.3 && gx <= -13.1 && gz >= -5.6 && gz <= -1.2) continue; // police front doorway path
+        if (rg.skipBridgeLanding && gx >= 29.5 && gx <= 32.3 && gz >= -1.1 && gz <= 3.7) continue;
+        if (gx >= -21.6 && gx <= -19.2 && gz >= -5.6 && gz <= -1.2) continue; // police front doorway path
         var gy = typeof rg.yFixed === "number" ? rg.yFixed : getGroundHeight("plaza", gx, gz);
         spots.push({
           x: gx,
@@ -712,7 +712,7 @@ export function createWorld(container, callbacksOrLabelFn) {
     var fGeo = new THREE.CylinderGeometry(0.065, 0.015, 0.05, 5);
     var fMat = new THREE.MeshStandardMaterial({ roughness: 0.55, envMapIntensity: 0.14 });
     allPbrMats.push(fMat);
-    var flowerCount = Math.min(260, Math.floor(spots.length * 0.28));
+    var flowerCount = Math.min(280, Math.floor(spots.length * 0.28));
     var flowerMesh = new THREE.InstancedMesh(fGeo, fMat, flowerCount);
     var fCol = new THREE.Color();
     for (var fi = 0; fi < flowerCount; fi++) {
@@ -749,7 +749,7 @@ export function createWorld(container, callbacksOrLabelFn) {
   function wheatTerrainHeight(wx, wz) {
     // Smooth layered terraced rolling hills rising progressively away from the plaza
     var southDist = Math.max(0, wz - 15.8);
-    var eastDist = Math.max(0, wx - 31.2);
+    var eastDist = Math.max(0, wx - 37.6);
     var d = Math.max(southDist, eastDist);
     // Progressive terraced steps + soft countryside rolling hills
     var tier = d * 0.085 + Math.sin(d * 0.14) * 0.42;
@@ -808,12 +808,12 @@ export function createWorld(container, callbacksOrLabelFn) {
       grassRoot.add(m);
     }
 
-    // Endless south wheat sea (opposite the plaza buildings, z = 15.6 -> 118, x = -85 -> 95)
-    makeWheatHillPatch(4.0, 66.8, 180.0, 102.4, 52, 40);
-    // East outer wheat hills beyond the riverbank meadow (x = 31.4 -> 108, z = -26 -> 45)
-    makeWheatHillPatch(69.7, 9.5, 76.6, 71.0, 26, 24);
+    // Endless south wheat sea (opposite the plaza buildings, z = 15.6 -> 118, x = -95 -> 105)
+    makeWheatHillPatch(4.0, 66.8, 200.0, 102.4, 52, 40);
+    // East outer wheat hills beyond the riverbank meadow (x = 37.8 -> 115, z = -28 -> 45)
+    makeWheatHillPatch(76.4, 8.5, 77.2, 73.0, 26, 24);
 
-    // 2. ~4,200 Instanced Swaying Golden Wheat Stalks with Plump Ear Heads (风吹麦浪!)
+    // 2. ~4,500 Instanced Swaying Golden Wheat Stalks with Plump Ear Heads (风吹麦浪!)
     var wPos = [];
     var wUv = [];
     var stalkAngles = [0.0, 1.15, 2.25];
@@ -895,11 +895,11 @@ export function createWorld(container, callbacksOrLabelFn) {
     var wSpots = [];
     // Progressive density tiers: lush dense foreground -> layered mid-ground -> sweeping wide far rows!
     var wTiers = [
-      { x0: -26, x1: 30, z0: 16.0, z1: 27.5, n: 1550, sMin: 0.95, sMax: 1.35 },
-      { x0: -44, x1: 48, z0: 27.5, z1: 44.0, n: 1450, sMin: 1.20, sMax: 1.65 },
-      { x0: -64, x1: 68, z0: 44.0, z1: 68.0, n: 900, sMin: 1.55, sMax: 2.15 },
+      { x0: -32, x1: 36, z0: 16.0, z1: 27.5, n: 1700, sMin: 0.95, sMax: 1.35 },
+      { x0: -50, x1: 54, z0: 27.5, z1: 44.0, n: 1500, sMin: 1.20, sMax: 1.65 },
+      { x0: -70, x1: 74, z0: 44.0, z1: 68.0, n: 900, sMin: 1.55, sMax: 2.15 },
       // East sweeping wheat hills beyond east riverbank lawn
-      { x0: 32.0, x1: 62.0, z0: -14.0, z1: 24.0, n: 650, sMin: 1.05, sMax: 1.55 },
+      { x0: 38.4, x1: 68.0, z0: -16.0, z1: 24.0, n: 650, sMin: 1.05, sMax: 1.55 },
     ];
     for (var wt = 0; wt < wTiers.length; wt++) {
       var tr = wTiers[wt];
@@ -939,13 +939,13 @@ export function createWorld(container, callbacksOrLabelFn) {
 
     var postGeo = new THREE.BoxGeometry(0.14, 0.92, 0.14);
     var railGeo = new THREE.BoxGeometry(2.65, 0.09, 0.07);
-    for (var fx = -18.0; fx <= 17.5; fx += 2.6) {
+    for (var fx = -25.0; fx <= 23.8; fx += 2.6) {
       var post = new THREE.Mesh(postGeo, fenceWoodMat);
       post.position.set(fx, 0.44, 14.15);
       post.castShadow = true;
       post.receiveShadow = true;
       grassRoot.add(post);
-      if (fx + 2.6 <= 17.6) {
+      if (fx + 2.6 <= 23.9) {
         var rTop = new THREE.Mesh(railGeo, fenceWoodMat);
         rTop.position.set(fx + 1.3, 0.72, 14.15);
         var rBot = new THREE.Mesh(railGeo, fenceWoodMat);
@@ -956,9 +956,9 @@ export function createWorld(container, callbacksOrLabelFn) {
 
     // 4. Cozy rolled golden hay bales nestled in the near wheat terrace
     var baleCoords = [
-      [-11.5, 20.5, 0.4],
-      [12.8, 22.0, -0.5],
-      [35.5, 6.5, 0.9],
+      [-14.5, 20.5, 0.4],
+      [14.8, 22.0, -0.5],
+      [41.5, 6.5, 0.9],
     ];
     var baleGeo = new THREE.CylinderGeometry(0.85, 0.85, 1.35, 14);
     baleGeo.rotateZ(Math.PI / 2);
@@ -1038,43 +1038,45 @@ export function createWorld(container, callbacksOrLabelFn) {
     var cCenter = new THREE.Vector3();
     var cSize = new THREE.Vector3();
 
-    envGrp.updateMatrixWorld(true);
-    envGrp.traverse(function (o) {
-      if (!o.isMesh || !o.material) return;
-      var mName = (Array.isArray(o.material) ? o.material[0].name : o.material.name) || "";
-      if (mName === "LeafBright" || mName === "LeafWarm" || mName === "PineGreen") {
-        cBox.setFromObject(o);
-        cBox.getCenter(cCenter);
-        cBox.getSize(cSize);
-        if (cSize.y > 0.6 && cCenter.y > 1.2) {
-          treeCanopies.push({
-            obj: o,
-            baseRotZ: o.rotation.z,
-            baseRotX: o.rotation.x,
-            phase: lr() * Math.PI * 2,
-          });
-          var rx = Math.max(0.55, cSize.x * 0.48);
-          var ry = Math.max(0.55, cSize.y * 0.44);
-          var rz = Math.max(0.55, cSize.z * 0.48);
-          var count = mName === "PineGreen" ? 26 : 38;
-          for (var k = 0; k < count; k++) {
-            var theta = lr() * Math.PI * 2;
-            var phi = (lr() - 0.35) * Math.PI * 0.78;
-            var rad = 0.88 + lr() * 0.24;
-            leafAnchors.push({
-              x: cCenter.x + Math.cos(theta) * Math.cos(phi) * rx * rad,
-              y: cCenter.y + Math.sin(phi) * ry * rad,
-              z: cCenter.z + Math.sin(theta) * Math.cos(phi) * rz * rad,
-              rotX: (lr() - 0.5) * 1.1,
-              rotY: lr() * Math.PI * 2,
-              rotZ: (lr() - 0.5) * 1.1,
-              scale: 0.75 + lr() * 0.65,
-              warm: mName === "LeafWarm" ? 1 : mName === "PineGreen" ? 2 : 0,
-            });
-          }
-        }
+    // Explicit outdoor tree & pine canopy anchors matching widened plaza layout (never inside buildings or merged static_* bbox!)
+    var canopyDefs = [
+      // Foreground & framing cartoon trees (x, y, z, rx, ry, rz, warm, count)
+      { x: -25.4, y: 4.5, z: 1.8, rx: 2.3, ry: 1.8, rz: 2.3, warm: 0, count: 75 },
+      { x: -24.4, y: 4.0, z: 7.8, rx: 2.0, ry: 1.6, rz: 2.0, warm: 1, count: 65 },
+      { x: 30.2, y: 3.7, z: 10.6, rx: 1.8, ry: 1.5, rz: 1.8, warm: 0, count: 55 },
+      { x: -27.4, y: 4.6, z: -11.5, rx: 1.9, ry: 1.6, rz: 1.9, warm: 1, count: 55 },
+      { x: 32.0, y: 4.1, z: -2.8, rx: 1.9, ry: 1.6, rz: 1.9, warm: 0, count: 60 },
+      { x: 32.8, y: 3.9, z: 5.8, rx: 1.8, ry: 1.5, rz: 1.8, warm: 1, count: 55 },
+      // Background forest pines
+      { x: -28.0, y: 4.2, z: -23.5, rx: 1.4, ry: 2.2, rz: 1.4, warm: 2, count: 28 },
+      { x: -21.5, y: 4.2, z: -24.2, rx: 1.4, ry: 2.1, rz: 1.4, warm: 2, count: 28 },
+      { x: -14.8, y: 4.2, z: -24.8, rx: 1.3, ry: 2.0, rz: 1.3, warm: 2, count: 26 },
+      { x: -7.5, y: 4.4, z: -24.6, rx: 1.4, ry: 2.1, rz: 1.4, warm: 2, count: 28 },
+      { x: -0.5, y: 4.3, z: -24.2, rx: 1.3, ry: 2.0, rz: 1.3, warm: 2, count: 26 },
+      { x: 6.5, y: 4.3, z: -24.0, rx: 1.4, ry: 2.2, rz: 1.4, warm: 2, count: 28 },
+      { x: 13.5, y: 4.1, z: -24.8, rx: 1.3, ry: 2.0, rz: 1.3, warm: 2, count: 26 },
+      { x: 20.8, y: 4.2, z: -24.5, rx: 1.4, ry: 2.1, rz: 1.4, warm: 2, count: 28 },
+      { x: 33.5, y: 4.2, z: -16.5, rx: 1.5, ry: 2.2, rz: 1.5, warm: 2, count: 28 },
+      { x: 35.8, y: 3.9, z: -7.5, rx: 1.4, ry: 2.1, rz: 1.4, warm: 2, count: 28 },
+    ];
+    for (var ci = 0; ci < canopyDefs.length; ci++) {
+      var cd = canopyDefs[ci];
+      for (var k = 0; k < cd.count; k++) {
+        var theta = lr() * Math.PI * 2;
+        var phi = (lr() - 0.35) * Math.PI * 0.78;
+        var rad = 0.85 + lr() * 0.28;
+        leafAnchors.push({
+          x: cd.x + Math.cos(theta) * Math.cos(phi) * cd.rx * rad,
+          y: cd.y + Math.sin(phi) * cd.ry * rad,
+          z: cd.z + Math.sin(theta) * Math.cos(phi) * cd.rz * rad,
+          rotX: (lr() - 0.5) * 1.1,
+          rotY: lr() * Math.PI * 2,
+          rotZ: (lr() - 0.5) * 1.1,
+          scale: 0.75 + lr() * 0.65,
+          warm: cd.warm,
+        });
       }
-    });
+    }
 
     if (leafAnchors.length > 0) {
       // Crisp organic diamond-oval leaf blade geometry
@@ -1196,7 +1198,7 @@ export function createWorld(container, callbacksOrLabelFn) {
         "  float w2 = sin(flow * 5.8 - vWorldPos.x * 2.8 + uTime * 1.1);" +
         "  float wave = (w1 * 0.55 + w2 * 0.45) * 0.5 + 0.5;" +
         "  vec3 col = mix(uDeepTint, uSkyTint, 0.35 + wave * 0.45);" +
-        "  float shore = smoothstep(1.9, 2.75, abs(vWorldPos.x - 20.7));" +
+        "  float shore = smoothstep(1.9, 2.75, abs(vWorldPos.x - 27.1));" +
         "  float foam = smoothstep(0.76, 0.96, wave) * 0.38 + shore * (0.35 + 0.25 * sin(flow * 4.5));" +
         "  col = mix(col, vec3(0.94, 0.99, 1.0), clamp(foam, 0.0, 0.72));" +
         "  float glint = pow(smoothstep(0.65, 1.0, wave), 4.0) * 0.55;" +
@@ -1872,6 +1874,7 @@ export function createWorld(container, callbacksOrLabelFn) {
       activeZone = nextZone;
       if (callbacks.onZoneChange) callbacks.onZoneChange(activeZone, prev);
     }
+    stepDoorsAndCutaways(1.0);
   }
 
   function setTimeOfDay(mode, immediate) {
@@ -1999,7 +2002,7 @@ export function createWorld(container, callbacksOrLabelFn) {
     playerState.waveTimer = 1.4;
 
     if (place === "church_altar" || activeZone === "church") {
-      spawnStarBurst(12.6, 2.3, -12.0, 36, [0xffd152, 0xfff3b0, 0xff82b8, 0x7ae2ff]);
+      spawnStarBurst(17.2, 2.3, -16.2, 36, [0xffd152, 0xfff3b0, 0xff82b8, 0x7ae2ff]);
       spawnStarBurst(playerState.x, playerState.y + 1.5, playerState.z, 18);
       return;
     }
@@ -2131,8 +2134,8 @@ export function createWorld(container, callbacksOrLabelFn) {
   }
 
   function getWaterProximity() {
-    // Distance to east river (x ~ 20.7, z in [-14, 12]) & wishing pool (-10.1, 8.2)
-    var riverDx = Math.max(0, Math.abs(playerState.x - 20.7) - 1.8);
+    // Distance to east river (x ~ 27.1, z in [-20, 12]) & wishing pool (-10.1, 8.2)
+    var riverDx = Math.max(0, Math.abs(playerState.x - 27.1) - 1.8);
     var poolD = Math.max(0, Math.hypot(playerState.x + 10.1, playerState.z - 8.2) - 3.2);
     var nearest = Math.min(riverDx, poolD);
     return Math.max(0, Math.min(1, 1.0 - nearest / 13.0));
@@ -2171,10 +2174,10 @@ export function createWorld(container, callbacksOrLabelFn) {
   // Projection scratch vector for crisp floating labels (outdoor vs indoor filtered)
   var projVec = new THREE.Vector3();
   var DOOR_LABELS = [
-    { id: "d_police", text: "警察局", x: -14.2, y: 4.95, z: -6.2 },
-    { id: "d_press", text: "摩尔报社", x: -8.5, y: 7.05, z: -8.4 },
-    { id: "d_guide", text: "向导社", x: -3.0, y: 4.55, z: -7.0 },
-    { id: "d_church", text: "爱心教堂", x: 12.6, y: 5.15, z: -4.4 },
+    { id: "d_police", text: "警察局", x: -20.4, y: 5.25, z: -6.2 },
+    { id: "d_press", text: "摩尔报社", x: -12.2, y: 7.35, z: -8.4 },
+    { id: "d_guide", text: "向导社", x: -4.0, y: 4.85, z: -7.0 },
+    { id: "d_church", text: "爱心教堂", x: 17.2, y: 5.65, z: -4.4 },
   ];
 
   function projectLabels(questStage) {
@@ -2813,7 +2816,7 @@ export function createWorld(container, callbacksOrLabelFn) {
     if (mistTimer <= 0 && particles.length < 70) {
       mistTimer = 0.34;
       if (Math.random() < 0.5) {
-        spawnMistPuff(20.7 + (Math.random() - 0.5) * 2.6, 0.12, 1.3 + (Math.random() - 0.5) * 4.5);
+        spawnMistPuff(27.1 + (Math.random() - 0.5) * 2.6, 0.12, 1.3 + (Math.random() - 0.5) * 4.5);
       } else {
         spawnMistPuff(-10.1 + (Math.random() - 0.5) * 1.2, 0.85, 8.2 + (Math.random() - 0.5) * 1.2);
       }

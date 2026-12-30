@@ -111,61 +111,61 @@ function clamp01(v) {
  */
 export function getGroundHeight(sceneId, x, z) {
   // 1. Press 2F interior (z <= -8.2) & exterior balcony (z in (-8.2, -5.6])
-  if (z >= -15.4 && z <= -8.2 && x >= -11.4 && x <= -5.55) {
+  if (z >= -18.2 && z <= -8.2 && x >= -16.2 && x <= -8.15) {
     return 3.2;
   }
-  if (z > -8.2 && z <= -5.6 && x >= -11.4 && x <= -5.0) {
+  if (z > -8.2 && z <= -5.6 && x >= -16.2 && x <= -7.7) {
     return 3.2;
   }
 
-  // 2. Press wooden staircase ramp (x in [-7.4, -5.0], z in (-5.6, -2.0])
-  if (x >= -7.4 && x <= -5.0 && z > -5.6 && z <= -2.0) {
+  // 2. Press wooden staircase ramp (x in [-10.3, -7.7], z in (-5.6, -2.0])
+  if (x >= -10.3 && x <= -7.7 && z > -5.6 && z <= -2.0) {
     var tStair = (z - -5.6) / (-2.0 - -5.6);
     return 3.2 * (1.0 - clamp01(tStair)) + 0.9 * clamp01(tStair);
   }
 
   // 3. Guide interior raised stage & side step
-  if (x >= -4.95 && x <= -2.25 && z >= -13.9 && z <= -11.9) {
+  if (x >= -6.65 && x <= -3.0 && z >= -16.6 && z <= -14.05) {
     return 1.45;
   }
-  if (x > -2.25 && x <= -1.75 && z >= -13.2 && z <= -11.9) {
-    var tGuide = (-1.75 - x) / 0.5;
+  if (x > -3.0 && x <= -2.35 && z >= -15.8 && z <= -14.05) {
+    var tGuide = (-2.35 - x) / 0.65;
     return 0.9 + 0.55 * clamp01(tGuide);
   }
 
-  // 4. Church interior raised altar dais & front twin steps
-  var adx = x - 12.6;
-  var adz = z + 12.6;
-  if (adx * adx + adz * adz <= 2.95 * 2.95) {
+  // 4. Church interior raised altar dais (centered 17.2, -17.0, r=3.15) & front twin steps
+  var adx = x - 17.2;
+  var adz = z + 17.0;
+  if (adx * adx + adz * adz <= 3.15 * 3.15) {
     return 0.9;
   }
-  if (((x >= 9.8 && x <= 10.9) || (x >= 14.3 && x <= 15.4)) && z >= -10.75 && z <= -9.8) {
-    var tAltar = (-9.8 - z) / 0.95;
+  if (((x >= 13.7 && x <= 15.1) || (x >= 19.3 && x <= 20.7)) && z >= -14.55 && z <= -13.45) {
+    var tAltar = (-13.45 - z) / 1.1;
     return 0.35 + 0.55 * clamp01(tAltar);
   }
 
   // 5. East-side wooden arch bridge over the stream (小桥流水)
-  if (x >= 17.8 && x <= 23.6 && z >= -0.25 && z <= 2.85) {
-    var u = clamp01((x - 17.8) / 5.8);
+  if (x >= 24.2 && x <= 30.0 && z >= -0.25 && z <= 2.85) {
+    var u = clamp01((x - 24.2) / 5.8);
     return 0.35 * (1.0 - u) + 0.25 * u + 0.75 * Math.sin(Math.PI * u);
   }
 
   // 6. East riverbank meadow beyond bridge
-  if (x > 23.6) {
+  if (x > 30.0) {
     return 0.25;
   }
 
   // 7. Church courtyard & sanctuary base floor + front courtyard steps
-  if (x >= 5.5 && x <= 18.2 && z >= -15.8 && z <= 2.6) {
+  if (x >= 7.6 && x <= 24.6 && z >= -21.5 && z <= 2.6) {
     return 0.35;
   }
-  if (x >= 5.5 && x <= 18.2 && z > 2.6 && z <= 3.8) {
+  if (x >= 7.6 && x <= 24.6 && z > 2.6 && z <= 3.8) {
     var tChurch = (3.8 - z) / 1.2;
     return 0.35 * clamp01(tChurch);
   }
 
   // 8. Upper terrace (west/center: Police, Guide, Bank) + south stone ramp
-  if (x < 5.5) {
+  if (x < 7.6) {
     if (z <= -1.2) return 0.9;
     if (z < 0.6) {
       var tTerrace = (0.6 - z) / 1.8;
@@ -209,20 +209,19 @@ export function getSurfaceType(x, y, z, zoneId) {
     return "stone";
   }
   // Wooden arch bridge
-  if (x >= 17.8 && x <= 23.6 && z >= -0.25 && z <= 2.85) {
+  if (x >= 24.2 && x <= 30.0 && z >= -0.25 && z <= 2.85) {
     return "wood";
   }
   // Press wooden exterior staircase & 2F balcony
-  if (x >= -11.4 && x <= -5.0 && z >= -8.4 && z <= -2.0 && y > 1.05) {
+  if (x >= -16.2 && x <= -7.7 && z >= -8.4 && z <= -2.0 && y > 1.05) {
     return "wood";
   }
-  // Grassy lawns: terrace west lawn, east riverbank meadow, south park edge, pumpkin grass, west trees
+  // Grassy lawns: terrace left/mid lawns, east riverbank meadow, south park edge
   if (
-    (x <= -8.2 && z >= -5.6 && z <= -1.2) ||
-    x > 23.5 ||
-    z > 11.4 ||
-    (x >= 9.0 && x <= 17.4 && z >= 4.2 && z <= 12.2) ||
-    (x <= -13.0 && z >= 0.8 && z <= 11.5)
+    (x <= -21.0 && z >= -5.4 && z <= -1.6) ||
+    (x >= -18.0 && x <= -11.4 && z >= -3.8 && z <= -1.4) ||
+    x > 30.0 ||
+    z > 13.8
   ) {
     return "grass";
   }

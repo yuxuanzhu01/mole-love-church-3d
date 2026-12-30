@@ -329,10 +329,10 @@ export function createControls(canvasEl, joystickArea, joystickKnob, callbacks) 
     camState.pitch += (camState.targetPitch - camState.pitch) * k;
     camState.dist += (camState.targetDist - camState.dist) * k;
 
-    // 3. Pitch-coupled dynamic zoom + cozy indoor framing
+    // 3. Pitch-coupled dynamic zoom + spacious indoor framing
     var pitchNorm = clamp((camState.pitch - PITCH_MIN) / (PITCH_MAX - PITCH_MIN), 0.0, 1.0);
     var outdoorDist = camState.dist * (0.72 + pitchNorm * 0.48);
-    var indoorDist = clamp(outdoorDist * 0.56, 3.6, 5.6);
+    var indoorDist = clamp(outdoorDist * 0.68, 4.8, 7.6);
     var effectiveDist = outdoorDist + (indoorDist - outdoorDist) * camState.indoorBlend;
     camState.effectiveDist = effectiveDist;
 
