@@ -1,0 +1,19 @@
+# Dependencies
+web/node_modules/
+node_modules/
+
+# Heavy binary build artifacts & regenerable Blender working files
+blender/scenes/*.blend
+blender/scenes/*.blend1
+exports/*_interior.glb
+mole_love_church_3d_standalone.html
+mole_love_church_xhs_minitool.zip
+renders/
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.vscode/
+.idea/
