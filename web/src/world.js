@@ -14,7 +14,6 @@
  * - Light sky-blue protagonist Mole (7 casual outfits, zero black outlines) + world-space spring Lamu.
  */
 import * as THREE from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { SCENE_LAYOUT, getGroundHeight, getActiveZone, BOTTLE_COLORS } from "./gameData.js";
 import { loadModelGltf } from "./modelLoader.js";
 
@@ -37,15 +36,16 @@ var TOD_PRESETS = {
     fogDensity: 0.0072,
     sunPos: [28, 14, 10],
     sunColor: 0xffd8a0,
-    sunInt: 1.42,
+    sunInt: 1.32,
     hemiSky: 0xffe9d8,
     hemiGround: 0x7fb45a,
-    hemiInt: 0.96,
+    hemiInt: 0.80,
     rimColor: 0xffe4c4,
-    rimInt: 0.48,
-    exposure: 1.08,
+    rimInt: 0.36,
+    envInt: 0.22,
+    exposure: 1.00,
     lampGlow: 0.16,
-    indoorInt: 0.55,
+    indoorInt: 0.50,
     starAlpha: 0.0,
     moonAlpha: 0.0,
     fireflyAlpha: 0.0,
@@ -61,15 +61,16 @@ var TOD_PRESETS = {
     fogDensity: 0.0066,
     sunPos: [16, 28, 18],
     sunColor: 0xfff5dc,
-    sunInt: 1.58,
+    sunInt: 1.44,
     hemiSky: 0xdcf3ff,
     hemiGround: 0x88bd5c,
-    hemiInt: 1.12,
+    hemiInt: 0.90,
     rimColor: 0xfff1cc,
-    rimInt: 0.52,
-    exposure: 1.12,
+    rimInt: 0.38,
+    envInt: 0.26,
+    exposure: 1.02,
     lampGlow: 0.0,
-    indoorInt: 0.35,
+    indoorInt: 0.30,
     starAlpha: 0.0,
     moonAlpha: 0.0,
     fireflyAlpha: 0.0,
@@ -85,15 +86,16 @@ var TOD_PRESETS = {
     fogDensity: 0.0080,
     sunPos: [-28, 9, 14],
     sunColor: 0xff8c48,
-    sunInt: 1.52,
+    sunInt: 1.40,
     hemiSky: 0xffb694,
     hemiGround: 0x6b563c,
-    hemiInt: 0.80,
+    hemiInt: 0.66,
     rimColor: 0xffaa70,
-    rimInt: 0.56,
-    exposure: 1.05,
+    rimInt: 0.42,
+    envInt: 0.16,
+    exposure: 0.98,
     lampGlow: 0.88,
-    indoorInt: 1.25,
+    indoorInt: 1.20,
     starAlpha: 0.32,
     moonAlpha: 0.22,
     fireflyAlpha: 0.45,
@@ -109,15 +111,16 @@ var TOD_PRESETS = {
     fogDensity: 0.0086,
     sunPos: [-18, 22, -12],
     sunColor: 0xa8ccff,
-    sunInt: 0.96,
+    sunInt: 0.88,
     hemiSky: 0x4e70b8,
     hemiGround: 0x283a54,
-    hemiInt: 0.74,
+    hemiInt: 0.62,
     rimColor: 0x8cb8ff,
-    rimInt: 0.56,
-    exposure: 1.06,
+    rimInt: 0.44,
+    envInt: 0.06,
+    exposure: 1.00,
     lampGlow: 1.45,
-    indoorInt: 1.8,
+    indoorInt: 1.75,
     starAlpha: 1.0,
     moonAlpha: 1.0,
     fireflyAlpha: 1.0,
@@ -297,16 +300,37 @@ export function createWorld(container, callbacksOrLabelFn) {
     renderer.setPixelRatio(1);
   }
 
-  // Physical Image-Based Lighting (PMREM RoomEnvironment on hardware GPUs)
-  if (!isSoftwareGpu) {
-    try {
-      var pmrem = new THREE.PMREMGenerator(renderer);
-      var envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
-      scene.environment = envRT.texture;
-      pmrem.dispose();
-    } catch (e) {
-      // Fallback cleanly without PMREM on restricted WebGL drivers
-    }
+  // Physical Image-Based Lighting: smooth outdoor sky-to-meadow PMREM (no studio softbox glare!)
+  try {
+    var pmrem = new THREE.PMREMGenerator(renderer);
+    var envScene = new THREE.Scene();
+    var envDome = new THREE.Mesh(
+      new THREE.SphereGeometry(12, 20, 12),
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        vertexShader:
+          "varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+        fragmentShader:
+          "varying vec3 vDir;" +
+          "void main(){" +
+          "  vec3 d = normalize(vDir);" +
+          "  vec3 skyCol = mix(vec3(0.76, 0.88, 0.96), vec3(0.32, 0.66, 0.94), clamp(d.y, 0.0, 1.0));" +
+          "  vec3 gndCol = vec3(0.42, 0.56, 0.30);" +
+          "  vec3 col = d.y >= 0.0 ? skyCol : mix(vec3(0.72, 0.80, 0.72), gndCol, clamp(-d.y * 1.4, 0.0, 1.0));" +
+          "  float sun = pow(max(0.0, dot(d, normalize(vec3(0.48, 0.76, 0.45)))), 10.0);" +
+          "  col += vec3(1.0, 0.94, 0.80) * sun * 0.45;" +
+          "  gl_FragColor = vec4(col, 1.0);" +
+          "}",
+      })
+    );
+    envScene.add(envDome);
+    var envRT = pmrem.fromScene(envScene, 0.04);
+    scene.environment = envRT.texture;
+    envDome.geometry.dispose();
+    envDome.material.dispose();
+    pmrem.dispose();
+  } catch (e) {
+    // Fallback cleanly without PMREM on restricted WebGL drivers
   }
 
   var initW = container.clientWidth || window.innerWidth;
@@ -315,8 +339,8 @@ export function createWorld(container, callbacksOrLabelFn) {
   var camera = new THREE.PerspectiveCamera(initAspect < 0.78 ? 58 : 45, initAspect, 0.2, 200);
 
   // Physical Lighting Rig
-  var hemiLight = new THREE.HemisphereLight(0xdcf3ff, 0x88bd5c, 1.12);
-  var dirLight = new THREE.DirectionalLight(0xfff5dc, 1.58);
+  var hemiLight = new THREE.HemisphereLight(0xdcf3ff, 0x88bd5c, 0.90);
+  var dirLight = new THREE.DirectionalLight(0xfff5dc, 1.44);
   dirLight.position.set(16, 28, 18);
   dirLight.castShadow = true;
   var shadowRes = isSoftwareGpu ? 512 : 2048;
@@ -800,6 +824,8 @@ export function createWorld(container, callbacksOrLabelFn) {
     hemiInt: TOD_PRESETS.day.hemiInt,
     rimColor: new THREE.Color(TOD_PRESETS.day.rimColor),
     rimInt: TOD_PRESETS.day.rimInt,
+    envInt: TOD_PRESETS.day.envInt,
+    lastAppliedEnvInt: -1,
     exposure: TOD_PRESETS.day.exposure,
     lampGlow: TOD_PRESETS.day.lampGlow,
     indoorInt: TOD_PRESETS.day.indoorInt,
@@ -816,6 +842,7 @@ export function createWorld(container, callbacksOrLabelFn) {
   var zoneDoorOpenSoundState = {};
   var cutawayNodes = {};
   var lampBulbs = []; // { id, mesh, mat, manualOverride }
+  var allPbrMats = [];
   var wetMaterials = [];
   var stainedGlassMats = [];
   var propNodes = {}; // propId -> { id, node, meshes, basePos, baseRot, baseScale, pulseTimer, kind }
@@ -881,6 +908,10 @@ export function createWorld(container, callbacksOrLabelFn) {
         if (mt.map) {
           mt.map.colorSpace = THREE.SRGBColorSpace;
           mt.map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+        }
+        if (mt.isMeshStandardMaterial || mt.isMeshPhysicalMaterial) {
+          mt.envMapIntensity = TOD_PRESETS.day.envInt;
+          if (allPbrMats.indexOf(mt) < 0) allPbrMats.push(mt);
         }
         // Clear see-through glass windows (look in & look out!)
         if (mt.name === "GlassWindowClear") {
@@ -1750,7 +1781,8 @@ export function createWorld(container, callbacksOrLabelFn) {
     envState.hemiInt += (tgt.hemiInt * (1.0 - rainFactor * 0.14) - envState.hemiInt) * lk;
     envState.rimColor.lerp(tmpCol.setHex(tgt.rimColor), lk);
     envState.rimInt += (tgt.rimInt - envState.rimInt) * lk;
-    envState.exposure += (tgt.exposure - rainFactor * 0.06 - envState.exposure) * lk;
+    envState.envInt += ((tgt.envInt || 0.24) * (1.0 - rainFactor * 0.25) - envState.envInt) * lk;
+    envState.exposure += (tgt.exposure - rainFactor * 0.05 - envState.exposure) * lk;
     envState.lampGlow += (tgt.lampGlow + rainFactor * 0.25 - envState.lampGlow) * lk;
     envState.indoorInt += (tgt.indoorInt - envState.indoorInt) * lk;
     envState.starAlpha += (tgt.starAlpha * (1.0 - rainFactor * 0.85) - envState.starAlpha) * lk;
@@ -1804,13 +1836,21 @@ export function createWorld(container, callbacksOrLabelFn) {
       }
     }
 
+    // Sync PBR IBL intensity dynamically with time of day (crisp daylight, deep dark night!)
+    if (Math.abs(envState.envInt - envState.lastAppliedEnvInt) > 0.004) {
+      envState.lastAppliedEnvInt = envState.envInt;
+      for (var pm = 0; pm < allPbrMats.length; pm++) {
+        allPbrMats[pm].envMapIntensity = envState.envInt;
+      }
+    }
+
     // Wet cobble physical specularity in rain
     for (var wm = 0; wm < wetMaterials.length; wm++) {
       var wmat = wetMaterials[wm];
       var dryR = wmat.userData && typeof wmat.userData.dryRoughness === "number" ? wmat.userData.dryRoughness : 0.82;
       wmat.roughness = dryR * (1.0 - rainFactor * 0.72) + 0.18 * rainFactor;
       if (typeof wmat.envMapIntensity === "number") {
-        wmat.envMapIntensity = 0.85 + rainFactor * 0.65;
+        wmat.envMapIntensity = envState.envInt + rainFactor * 0.55;
       }
     }
 
