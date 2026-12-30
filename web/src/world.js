@@ -29,104 +29,112 @@ var OUTFIT_IDS = [
 
 var TOD_PRESETS = {
   morning: {
-    skyTop: 0x62b4f5,
-    skyBot: 0xffd7be,
-    bg: 0xcfe2f5,
-    fog: 0xf4dcc8,
-    fogDensity: 0.0072,
+    skyTop: 0x58acef,
+    skyBot: 0xffd0b2,
+    bg: 0xc5daf0,
+    fog: 0xf0d5be,
+    fogDensity: 0.0052,
     sunPos: [28, 14, 10],
-    sunColor: 0xffd8a0,
-    sunInt: 1.32,
-    hemiSky: 0xffe9d8,
-    hemiGround: 0x7fb45a,
-    hemiInt: 0.80,
-    rimColor: 0xffe4c4,
-    rimInt: 0.36,
-    envInt: 0.22,
-    exposure: 1.00,
-    lampGlow: 0.16,
-    indoorInt: 0.50,
+    sunColor: 0xffcf94,
+    sunInt: 1.08,
+    hemiSky: 0xffe0c8,
+    hemiGround: 0x5e8a3c,
+    hemiInt: 0.58,
+    rimColor: 0xffd9b0,
+    rimInt: 0.22,
+    envInt: 0.12,
+    exposure: 0.84,
+    lampGlow: 0.18,
+    indoorInt: 0.45,
     starAlpha: 0.0,
     moonAlpha: 0.0,
     fireflyAlpha: 0.0,
     sunbeamScale: 1.05,
-    grassBase: 0x4b9432,
-    grassTip: 0xa6e85c,
+    grassBase: 0x3b7d26,
+    grassTip: 0x8fd648,
+    wheatBase: 0x996518,
+    wheatTip: 0xf5c84c,
   },
   day: {
-    skyTop: 0x44a2f5,
-    skyBot: 0xcff0ff,
-    bg: 0x88ccf6,
-    fog: 0xb6e2fb,
-    fogDensity: 0.0066,
+    skyTop: 0x3a98ec,
+    skyBot: 0xc4eafc,
+    bg: 0x7cc4f2,
+    fog: 0xaddcf7,
+    fogDensity: 0.0046,
     sunPos: [16, 28, 18],
-    sunColor: 0xfff5dc,
-    sunInt: 1.44,
-    hemiSky: 0xdcf3ff,
-    hemiGround: 0x88bd5c,
-    hemiInt: 0.90,
-    rimColor: 0xfff1cc,
-    rimInt: 0.38,
-    envInt: 0.26,
-    exposure: 1.02,
+    sunColor: 0xffedd0,
+    sunInt: 1.16,
+    hemiSky: 0xcde9fc,
+    hemiGround: 0x5e8c3a,
+    hemiInt: 0.64,
+    rimColor: 0xffe8ba,
+    rimInt: 0.22,
+    envInt: 0.14,
+    exposure: 0.85,
     lampGlow: 0.0,
-    indoorInt: 0.30,
+    indoorInt: 0.28,
     starAlpha: 0.0,
     moonAlpha: 0.0,
     fireflyAlpha: 0.0,
     sunbeamScale: 1.0,
-    grassBase: 0x3f8f34,
-    grassTip: 0x86e04c,
+    grassBase: 0x347c2a,
+    grassTip: 0x7ad442,
+    wheatBase: 0x9e6a16,
+    wheatTip: 0xf7cc46,
   },
   sunset: {
-    skyTop: 0x463a7a,
-    skyBot: 0xff8c58,
-    bg: 0xd47d64,
-    fog: 0xe69a76,
-    fogDensity: 0.0080,
+    skyTop: 0x423572,
+    skyBot: 0xfc844c,
+    bg: 0xcc7258,
+    fog: 0xde8e68,
+    fogDensity: 0.0058,
     sunPos: [-28, 9, 14],
-    sunColor: 0xff8c48,
-    sunInt: 1.40,
-    hemiSky: 0xffb694,
-    hemiGround: 0x6b563c,
-    hemiInt: 0.66,
-    rimColor: 0xffaa70,
-    rimInt: 0.42,
-    envInt: 0.16,
-    exposure: 0.98,
-    lampGlow: 0.88,
-    indoorInt: 1.20,
-    starAlpha: 0.32,
-    moonAlpha: 0.22,
-    fireflyAlpha: 0.45,
+    sunColor: 0xff823e,
+    sunInt: 1.22,
+    hemiSky: 0xffad88,
+    hemiGround: 0x58442e,
+    hemiInt: 0.52,
+    rimColor: 0xff9e62,
+    rimInt: 0.30,
+    envInt: 0.10,
+    exposure: 0.85,
+    lampGlow: 0.92,
+    indoorInt: 1.15,
+    starAlpha: 0.35,
+    moonAlpha: 0.24,
+    fireflyAlpha: 0.50,
     sunbeamScale: 1.15,
-    grassBase: 0x4e7428,
-    grassTip: 0xb8b842,
+    grassBase: 0x466820,
+    grassTip: 0xb0ad38,
+    wheatBase: 0x874512,
+    wheatTip: 0xffa638,
   },
   night: {
-    skyTop: 0x0d173a,
-    skyBot: 0x22386c,
-    bg: 0x16244a,
-    fog: 0x1c2d56,
-    fogDensity: 0.0086,
+    skyTop: 0x0b1434,
+    skyBot: 0x1d3262,
+    bg: 0x132044,
+    fog: 0x182850,
+    fogDensity: 0.0068,
     sunPos: [-18, 22, -12],
-    sunColor: 0xa8ccff,
-    sunInt: 0.88,
-    hemiSky: 0x4e70b8,
-    hemiGround: 0x283a54,
-    hemiInt: 0.62,
-    rimColor: 0x8cb8ff,
-    rimInt: 0.44,
-    envInt: 0.06,
-    exposure: 1.00,
-    lampGlow: 1.45,
-    indoorInt: 1.75,
+    sunColor: 0x9ec2ff,
+    sunInt: 0.78,
+    hemiSky: 0x4666aa,
+    hemiGround: 0x203048,
+    hemiInt: 0.52,
+    rimColor: 0x7ca8f0,
+    rimInt: 0.32,
+    envInt: 0.05,
+    exposure: 0.92,
+    lampGlow: 1.48,
+    indoorInt: 1.65,
     starAlpha: 1.0,
     moonAlpha: 1.0,
     fireflyAlpha: 1.0,
     sunbeamScale: 0.45,
-    grassBase: 0x225438,
-    grassTip: 0x469660,
+    grassBase: 0x1a462e,
+    grassTip: 0x3b8052,
+    wheatBase: 0x2f344c,
+    wheatTip: 0x6f7c9e,
   },
 };
 
@@ -336,11 +344,12 @@ export function createWorld(container, callbacksOrLabelFn) {
   var initW = container.clientWidth || window.innerWidth;
   var initH = Math.max(1, container.clientHeight || window.innerHeight);
   var initAspect = initW / initH;
-  var camera = new THREE.PerspectiveCamera(initAspect < 0.78 ? 58 : 45, initAspect, 0.2, 200);
+  var camera = new THREE.PerspectiveCamera(initAspect < 0.78 ? 58 : 45, initAspect, 0.2, 280);
+  renderer.toneMappingExposure = TOD_PRESETS.day.exposure;
 
   // Physical Lighting Rig
-  var hemiLight = new THREE.HemisphereLight(0xdcf3ff, 0x88bd5c, 0.90);
-  var dirLight = new THREE.DirectionalLight(0xfff5dc, 1.44);
+  var hemiLight = new THREE.HemisphereLight(0xcde9fc, 0x5e8c3a, TOD_PRESETS.day.hemiInt);
+  var dirLight = new THREE.DirectionalLight(0xffedd0, TOD_PRESETS.day.sunInt);
   dirLight.position.set(16, 28, 18);
   dirLight.castShadow = true;
   var shadowRes = isSoftwareGpu ? 512 : 2048;
@@ -354,7 +363,7 @@ export function createWorld(container, callbacksOrLabelFn) {
   dirLight.shadow.bias = -0.0004;
   dirLight.shadow.normalBias = 0.025;
 
-  var rimLight = new THREE.DirectionalLight(0xfff1cc, 0.52);
+  var rimLight = new THREE.DirectionalLight(0xffe8ba, TOD_PRESETS.day.rimInt);
   rimLight.position.set(-14, 14, -18);
   scene.add(hemiLight, dirLight, rimLight);
 
@@ -369,7 +378,7 @@ export function createWorld(container, callbacksOrLabelFn) {
     }
   }
   var outdoorLanternPos = new THREE.Vector3(8.5, 4.4, -2.5);
-  var indoorPointLight = new THREE.PointLight(0xffe6b2, 0.4, 18.0, 1.35);
+  var indoorPointLight = new THREE.PointLight(0xffe6b2, 0.3, 18.0, 1.35);
   indoorPointLight.position.copy(outdoorLanternPos);
   scene.add(indoorPointLight);
 
@@ -378,11 +387,11 @@ export function createWorld(container, callbacksOrLabelFn) {
     topColor: { value: new THREE.Color(TOD_PRESETS.day.skyTop) },
     bottomColor: { value: new THREE.Color(TOD_PRESETS.day.skyBot) },
     sunDir: { value: new THREE.Vector3(16, 28, 18).normalize() },
-    sunColor: { value: new THREE.Color(0xfff5dc) },
+    sunColor: { value: new THREE.Color(0xffedd0) },
     rainDim: { value: 0.0 },
   };
   var skyDome = new THREE.Mesh(
-    new THREE.SphereGeometry(105, 28, 16),
+    new THREE.SphereGeometry(165, 28, 16),
     new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
@@ -643,39 +652,43 @@ export function createWorld(container, callbacksOrLabelFn) {
 
     var spots = [];
     var gr = seededRand(2026);
+    // Strict lawn-only regions matching exact GrassBright patches in plaza.glb (ZERO cobble overlap!)
     var regions = [
-      // West upper terrace lawns (front of police & left flank)
-      { x0: -17.6, x1: -8.6, z0: -5.4, z1: -1.6, n: 170 },
-      // West lower lawn around trees & north of wishing pool
-      { x0: -18.0, x1: -12.6, z0: 0.4, z1: 11.4, n: 190 },
-      // South-west & south meadow border
-      { x0: -14.5, x1: 16.5, z0: 10.6, z1: 12.6, n: 190 },
-      // East pumpkin meadow & south of church courtyard
-      { x0: 9.8, x1: 17.3, z0: 4.3, z1: 11.8, n: 220 },
-      // East bank lush riverside meadow across the bridge
-      { x0: 23.6, x1: 27.6, z0: -10.5, z1: 11.5, n: 240 },
-      // West riverbank edge (outside church courtyard)
-      { x0: 16.6, x1: 18.2, z0: 3.4, z1: 11.8, n: 90 },
+      // 1. Terrace left green lawn (x: -18.7..-14.5, z: -5.4..-1.6)
+      { x0: -18.4, x1: -14.8, z0: -5.1, z1: -1.8, yFixed: 0.92, n: 150 },
+      // 2. Terrace mid green lawn (x: -12.7..-8.5, z: -3.7..-1.3)
+      { x0: -12.4, x1: -8.8, z0: -3.4, z1: -1.55, yFixed: 0.92, n: 120 },
+      // 3. Terrace front step green strip (x: -17.5..-12.5, z: -0.95..0.05)
+      { x0: -17.4, x1: -12.6, z0: -0.88, z1: -0.02, yFixed: 0.50, n: 85 },
+      // 4. East meadow lush lawn across the wooden arch bridge (x: 24.25..31.75, z: -7.7..10.3)
+      { x0: 24.4, x1: 31.4, z0: -7.4, z1: 10.0, yFixed: 0.26, n: 340, skipBridgeLanding: true },
+      // 5. South green lawn verge right outside the plaza cobble border before the wheat fields
+      { x0: -19.0, x1: 18.2, z0: 14.3, z1: 16.0, yFixed: 0.0, n: 210 },
     ];
+
+    // Add a lush south green grass verge plane right outside the plaza edge so grass sits on green turf
+    var vergeMat = new THREE.MeshStandardMaterial({ color: 0x4b9432, roughness: 0.9, envMapIntensity: TOD_PRESETS.day.envInt });
+    allPbrMats.push(vergeMat);
+    var vergeMesh = new THREE.Mesh(new THREE.PlaneGeometry(42.0, 2.4), vergeMat);
+    vergeMesh.rotation.x = -Math.PI / 2;
+    vergeMesh.position.set(-0.4, -0.01, 15.2);
+    vergeMesh.receiveShadow = true;
+    grassRoot.add(vergeMesh);
 
     for (var r = 0; r < regions.length; r++) {
       var rg = regions[r];
       for (var k = 0; k < rg.n; k++) {
         var gx = rg.x0 + gr() * (rg.x1 - rg.x0);
         var gz = rg.z0 + gr() * (rg.z1 - rg.z0);
-        // Exclude wishing pool, pumpkin stand, stairs, and inside buildings
-        if (Math.hypot(gx + 10.1, gz - 8.2) < 4.2) continue;
-        if (Math.hypot(gx + 6.5, gz - 9.1) < 2.9) continue;
-        if (Math.hypot(gx - 8.6, gz - 8.2) < 2.7) continue;
-        if (gx >= -15.4 && gx <= -12.8 && gz >= -6.4 && gz <= -1.0) continue; // police entrance path
-        if (getActiveZone(gx, getGroundHeight("plaza", gx, gz) + 0.3, gz) !== "plaza") continue;
-        var gy = getGroundHeight("plaza", gx, gz);
+        if (rg.skipBridgeLanding && gx >= 23.1 && gx <= 25.9 && gz >= -1.1 && gz <= 3.7) continue;
+        if (gx >= -15.3 && gx <= -13.1 && gz >= -5.6 && gz <= -1.2) continue; // police front doorway path
+        var gy = typeof rg.yFixed === "number" ? rg.yFixed : getGroundHeight("plaza", gx, gz);
         spots.push({
           x: gx,
           y: gy,
           z: gz,
           rotY: gr() * Math.PI * 2,
-          scale: 0.72 + gr() * 0.62,
+          scale: 0.72 + gr() * 0.56,
         });
       }
     }
@@ -693,6 +706,461 @@ export function createWorld(container, callbacksOrLabelFn) {
     grassInstancedMesh.instanceMatrix.needsUpdate = true;
     grassInstancedMesh.frustumCulled = false;
     grassRoot.add(grassInstancedMesh);
+
+    // Dainty colorful meadow wildflowers scattered ONLY on those green grass lawns
+    var flowerPalette = [0xffe04a, 0xff8ec4, 0xfff8e6, 0xb8a2ff, 0xffa652];
+    var fGeo = new THREE.CylinderGeometry(0.065, 0.015, 0.05, 5);
+    var fMat = new THREE.MeshStandardMaterial({ roughness: 0.55, envMapIntensity: 0.14 });
+    allPbrMats.push(fMat);
+    var flowerCount = Math.min(260, Math.floor(spots.length * 0.28));
+    var flowerMesh = new THREE.InstancedMesh(fGeo, fMat, flowerCount);
+    var fCol = new THREE.Color();
+    for (var fi = 0; fi < flowerCount; fi++) {
+      var sp = spots[(fi * 3 + 1) % spots.length];
+      dummy.position.set(sp.x + (gr() - 0.5) * 0.15, sp.y + 0.18 * sp.scale, sp.z + (gr() - 0.5) * 0.15);
+      dummy.rotation.set((gr() - 0.5) * 0.35, gr() * Math.PI * 2, (gr() - 0.5) * 0.35);
+      var fs = 0.75 + gr() * 0.65;
+      dummy.scale.set(fs, fs, fs);
+      dummy.updateMatrix();
+      flowerMesh.setMatrixAt(fi, dummy.matrix);
+      fCol.setHex(flowerPalette[fi % flowerPalette.length]);
+      flowerMesh.setColorAt(fi, fCol);
+    }
+    flowerMesh.instanceMatrix.needsUpdate = true;
+    if (flowerMesh.instanceColor) flowerMesh.instanceColor.needsUpdate = true;
+    flowerMesh.frustumCulled = false;
+    grassRoot.add(flowerMesh);
+  }
+
+  // --- Endless Layered Golden Wheat Sea with Rolling Wind Waves (风吹麦浪) ---
+  var wheatUniforms = {
+    uTime: { value: 0 },
+    uWind: { value: 1.0 },
+    uBaseColor: { value: new THREE.Color(TOD_PRESETS.day.wheatBase) },
+    uTipColor: { value: new THREE.Color(TOD_PRESETS.day.wheatTip) },
+    uSunColor: { value: new THREE.Color(TOD_PRESETS.day.sunColor) },
+    uFogColor: { value: new THREE.Color(TOD_PRESETS.day.fog) },
+    uFogDensity: { value: TOD_PRESETS.day.fogDensity },
+    uBrightness: { value: 1.0 },
+  };
+  var wheatBuilt = false;
+  var windmillBlades = null;
+
+  function wheatTerrainHeight(wx, wz) {
+    // Smooth layered terraced rolling hills rising progressively away from the plaza
+    var southDist = Math.max(0, wz - 15.8);
+    var eastDist = Math.max(0, wx - 31.2);
+    var d = Math.max(southDist, eastDist);
+    // Progressive terraced steps + soft countryside rolling hills
+    var tier = d * 0.085 + Math.sin(d * 0.14) * 0.42;
+    var roll = Math.sin(wx * 0.055 + 0.6) * Math.cos(wz * 0.048) * Math.min(2.6, d * 0.055);
+    var terraceRipple = Math.floor(d / 11.5) * 0.45 + Math.min(1.0, (d % 11.5) / 2.6) * 0.45;
+    return -0.04 + tier + roll + terraceRipple * 0.45;
+  }
+
+  function buildWheatSea() {
+    if (wheatBuilt) return;
+    wheatBuilt = true;
+    var wr = seededRand(7788);
+
+    // 1. Progressive layered rolling golden wheat terrain stretching south & east to the horizon
+    function makeWheatHillPatch(cx, cz, width, depth, segX, segZ) {
+      var geo = new THREE.PlaneGeometry(width, depth, segX, segZ);
+      geo.rotateX(-Math.PI / 2);
+      var pos = geo.attributes.position;
+      for (var i = 0; i < pos.count; i++) {
+        var wx = pos.getX(i) + cx;
+        var wz = pos.getZ(i) + cz;
+        pos.setY(i, wheatTerrainHeight(wx, wz));
+      }
+      geo.computeVertexNormals();
+      var mat = new THREE.ShaderMaterial({
+        uniforms: wheatUniforms,
+        vertexShader:
+          "varying vec3 vWorldPos; varying vec3 vNormalW; varying float vFogDepth;" +
+          "void main(){" +
+          "  vec4 wp = modelMatrix * vec4(position, 1.0);" +
+          "  vWorldPos = wp.xyz;" +
+          "  vNormalW = normalize(mat3(modelMatrix) * normal);" +
+          "  vec4 mv = viewMatrix * wp;" +
+          "  vFogDepth = -mv.z;" +
+          "  gl_Position = projectionMatrix * mv;" +
+          "}",
+        fragmentShader:
+          "uniform float uTime; uniform float uWind; uniform vec3 uBaseColor; uniform vec3 uTipColor; uniform vec3 uSunColor;" +
+          "uniform vec3 uFogColor; uniform float uFogDensity; uniform float uBrightness;" +
+          "varying vec3 vWorldPos; varying vec3 vNormalW; varying float vFogDepth;" +
+          "void main(){" +
+          "  float wave1 = sin(uTime * 1.75 * uWind - vWorldPos.x * 0.13 - vWorldPos.z * 0.17);" +
+          "  float wave2 = sin(uTime * 2.5 * uWind + vWorldPos.x * 0.08 - vWorldPos.z * 0.24) * 0.45;" +
+          "  float crest = clamp((wave1 + wave2) * 0.36 + 0.52, 0.0, 1.0);" +
+          "  float furrow = 0.90 + 0.10 * sin(vWorldPos.z * 0.75 + sin(vWorldPos.x * 0.12) * 1.4);" +
+          "  float slopeLit = 0.72 + 0.28 * clamp(dot(vNormalW, normalize(vec3(0.4, 0.85, 0.35))), 0.0, 1.0);" +
+          "  vec3 col = mix(uBaseColor * 1.08, uTipColor * 0.96, crest * 0.72 + 0.18) * furrow * slopeLit * uBrightness;" +
+          "  col += uSunColor * pow(crest, 3.0) * 0.14 * uBrightness;" +
+          "  float fogF = 1.0 - exp(-uFogDensity * uFogDensity * vFogDepth * vFogDepth);" +
+          "  col = mix(col, uFogColor, clamp(fogF, 0.0, 0.92));" +
+          "  gl_FragColor = vec4(col, 1.0);" +
+          "}",
+      });
+      var m = new THREE.Mesh(geo, mat);
+      m.position.set(cx, 0, cz);
+      grassRoot.add(m);
+    }
+
+    // Endless south wheat sea (opposite the plaza buildings, z = 15.6 -> 118, x = -85 -> 95)
+    makeWheatHillPatch(4.0, 66.8, 180.0, 102.4, 52, 40);
+    // East outer wheat hills beyond the riverbank meadow (x = 31.4 -> 108, z = -26 -> 45)
+    makeWheatHillPatch(69.7, 9.5, 76.6, 71.0, 26, 24);
+
+    // 2. ~4,200 Instanced Swaying Golden Wheat Stalks with Plump Ear Heads (风吹麦浪!)
+    var wPos = [];
+    var wUv = [];
+    var stalkAngles = [0.0, 1.15, 2.25];
+    for (var sb = 0; sb < stalkAngles.length; sb++) {
+      var ang = stalkAngles[sb];
+      var ox = (sb - 1) * 0.08;
+      var oz = ((sb % 2) * 2 - 1) * 0.06;
+      var ca = Math.cos(ang);
+      var sa = Math.sin(ang);
+      var sw = 0.036;
+      var sh = 0.78 + (sb % 3) * 0.14;
+      var headW = 0.062; // plump golden wheat ear top!
+      var lean = 0.14;
+      // Stem quad (0 -> 0.62) + plump golden wheat ear (0.62 -> 1.0)
+      var x0L = ox - ca * sw, z0L = oz - sa * sw;
+      var x0R = ox + ca * sw, z0R = oz + sa * sw;
+      var x1L = ox - ca * sw * 0.8 + sa * lean * 0.4, z1L = oz - sa * sw * 0.8 - ca * lean * 0.4;
+      var x1R = ox + ca * sw * 0.8 + sa * lean * 0.4, z1R = oz + sa * sw * 0.8 - ca * lean * 0.4;
+      var x2L = ox - ca * headW + sa * lean * 0.8, z2L = oz - sa * headW - ca * lean * 0.8;
+      var x2R = ox + ca * headW + sa * lean * 0.8, z2R = oz + sa * headW - ca * lean * 0.8;
+      var xt = ox + sa * lean * 1.25, zt = oz - ca * lean * 1.25;
+
+      wPos.push(
+        x0L, 0, z0L, x0R, 0, z0R, x1R, sh * 0.56, z1R,
+        x0L, 0, z0L, x1R, sh * 0.56, z1R, x1L, sh * 0.56, z1L,
+        x1L, sh * 0.56, z1L, x1R, sh * 0.56, z1R, x2R, sh * 0.82, z2R,
+        x1L, sh * 0.56, z1L, x2R, sh * 0.82, z2R, x2L, sh * 0.82, z2L,
+        x2L, sh * 0.82, z2L, x2R, sh * 0.82, z2R, xt, sh, zt
+      );
+      wUv.push(
+        0, 0, 1, 0, 1, 0.56,
+        0, 0, 1, 0.56, 0, 0.56,
+        0, 0.56, 1, 0.56, 1, 0.82,
+        0, 0.56, 1, 0.82, 0, 0.82,
+        0, 0.82, 1, 0.82, 0.5, 1.0
+      );
+    }
+    var wheatGeo = new THREE.BufferGeometry();
+    wheatGeo.setAttribute("position", new THREE.Float32BufferAttribute(wPos, 3));
+    wheatGeo.setAttribute("uv", new THREE.Float32BufferAttribute(wUv, 2));
+    wheatGeo.computeVertexNormals();
+
+    var wheatMat = new THREE.ShaderMaterial({
+      uniforms: wheatUniforms,
+      side: THREE.DoubleSide,
+      vertexShader:
+        "uniform float uTime; uniform float uWind;" +
+        "varying float vH; varying float vCrest; varying float vVar; varying float vFogDepth;" +
+        "void main(){" +
+        "  vH = uv.y;" +
+        "  vec4 wb = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);" +
+        "  float wave1 = sin(uTime * 1.75 * uWind - wb.x * 0.13 - wb.z * 0.17);" +
+        "  float wave2 = sin(uTime * 2.5 * uWind + wb.x * 0.08 - wb.z * 0.24) * 0.45;" +
+        "  float gust = (wave1 + wave2) * 0.55 + 0.35;" +
+        "  float bend = vH * vH;" +
+        "  vec4 wp = instanceMatrix * vec4(position, 1.0);" +
+        "  wp.x += gust * 0.34 * uWind * bend;" +
+        "  wp.z += (gust * 0.22 + cos(uTime * 1.4 + wb.x * 0.2) * 0.06) * uWind * bend;" +
+        "  wp.y -= abs(gust) * 0.08 * bend;" +
+        "  vCrest = clamp((wave1 + wave2) * 0.38 + 0.5, 0.0, 1.0);" +
+        "  vVar = fract(sin(dot(wb.xz, vec2(17.13, 91.7))) * 43758.5453);" +
+        "  vec4 mv = viewMatrix * wp;" +
+        "  vFogDepth = -mv.z;" +
+        "  gl_Position = projectionMatrix * mv;" +
+        "}",
+      fragmentShader:
+        "uniform vec3 uBaseColor; uniform vec3 uTipColor; uniform vec3 uSunColor; uniform vec3 uFogColor; uniform float uFogDensity; uniform float uBrightness;" +
+        "varying float vH; varying float vCrest; varying float vVar; varying float vFogDepth;" +
+        "void main(){" +
+        "  vec3 col = mix(uBaseColor, uTipColor, pow(vH, 0.72));" +
+        "  col *= (0.86 + vVar * 0.24) * uBrightness;" +
+        "  col += uSunColor * pow(vCrest, 2.2) * vH * 0.26 * uBrightness;" +
+        "  float fogF = 1.0 - exp(-uFogDensity * uFogDensity * vFogDepth * vFogDepth);" +
+        "  col = mix(col, uFogColor, clamp(fogF, 0.0, 0.90));" +
+        "  gl_FragColor = vec4(col, 1.0);" +
+        "}",
+    });
+
+    var wSpots = [];
+    // Progressive density tiers: lush dense foreground -> layered mid-ground -> sweeping wide far rows!
+    var wTiers = [
+      { x0: -26, x1: 30, z0: 16.0, z1: 27.5, n: 1550, sMin: 0.95, sMax: 1.35 },
+      { x0: -44, x1: 48, z0: 27.5, z1: 44.0, n: 1450, sMin: 1.20, sMax: 1.65 },
+      { x0: -64, x1: 68, z0: 44.0, z1: 68.0, n: 900, sMin: 1.55, sMax: 2.15 },
+      // East sweeping wheat hills beyond east riverbank lawn
+      { x0: 32.0, x1: 62.0, z0: -14.0, z1: 24.0, n: 650, sMin: 1.05, sMax: 1.55 },
+    ];
+    for (var wt = 0; wt < wTiers.length; wt++) {
+      var tr = wTiers[wt];
+      for (var wi = 0; wi < tr.n; wi++) {
+        var wx = tr.x0 + wr() * (tr.x1 - tr.x0);
+        var wz = tr.z0 + wr() * (tr.z1 - tr.z0);
+        var wy = wheatTerrainHeight(wx, wz);
+        wSpots.push({
+          x: wx,
+          y: wy,
+          z: wz,
+          rotY: wr() * Math.PI * 2,
+          scale: tr.sMin + wr() * (tr.sMax - tr.sMin),
+        });
+      }
+    }
+
+    var wheatMesh = new THREE.InstancedMesh(wheatGeo, wheatMat, wSpots.length);
+    var wDummy = new THREE.Object3D();
+    for (var j = 0; j < wSpots.length; j++) {
+      var ws = wSpots[j];
+      wDummy.position.set(ws.x, ws.y, ws.z);
+      wDummy.rotation.set(0, ws.rotY, 0);
+      wDummy.scale.set(ws.scale, ws.scale, ws.scale);
+      wDummy.updateMatrix();
+      wheatMesh.setMatrixAt(j, wDummy.matrix);
+    }
+    wheatMesh.instanceMatrix.needsUpdate = true;
+    wheatMesh.frustumCulled = false;
+    grassRoot.add(wheatMesh);
+
+    // 3. Rustic wooden split-rail fence along south plaza border overlooking the wheat sea
+    var fenceWoodMat = new THREE.MeshStandardMaterial({ color: 0x8d5b32, roughness: 0.85, envMapIntensity: 0.14 });
+    var hayMat = new THREE.MeshStandardMaterial({ color: 0xe6b43c, roughness: 0.9, envMapIntensity: 0.14 });
+    var bandMat = new THREE.MeshStandardMaterial({ color: 0x7a481c, roughness: 0.85, envMapIntensity: 0.14 });
+    allPbrMats.push(fenceWoodMat, hayMat, bandMat);
+
+    var postGeo = new THREE.BoxGeometry(0.14, 0.92, 0.14);
+    var railGeo = new THREE.BoxGeometry(2.65, 0.09, 0.07);
+    for (var fx = -18.0; fx <= 17.5; fx += 2.6) {
+      var post = new THREE.Mesh(postGeo, fenceWoodMat);
+      post.position.set(fx, 0.44, 14.15);
+      post.castShadow = true;
+      post.receiveShadow = true;
+      grassRoot.add(post);
+      if (fx + 2.6 <= 17.6) {
+        var rTop = new THREE.Mesh(railGeo, fenceWoodMat);
+        rTop.position.set(fx + 1.3, 0.72, 14.15);
+        var rBot = new THREE.Mesh(railGeo, fenceWoodMat);
+        rBot.position.set(fx + 1.3, 0.36, 14.15);
+        grassRoot.add(rTop, rBot);
+      }
+    }
+
+    // 4. Cozy rolled golden hay bales nestled in the near wheat terrace
+    var baleCoords = [
+      [-11.5, 20.5, 0.4],
+      [12.8, 22.0, -0.5],
+      [35.5, 6.5, 0.9],
+    ];
+    var baleGeo = new THREE.CylinderGeometry(0.85, 0.85, 1.35, 14);
+    baleGeo.rotateZ(Math.PI / 2);
+    var baleRingGeo = new THREE.TorusGeometry(0.86, 0.035, 6, 16);
+    baleRingGeo.rotateY(Math.PI / 2);
+    for (var bi = 0; bi < baleCoords.length; bi++) {
+      var bc = baleCoords[bi];
+      var bGrp = new THREE.Group();
+      var by = wheatTerrainHeight(bc[0], bc[1]) + 0.75;
+      bGrp.position.set(bc[0], by, bc[1]);
+      bGrp.rotation.y = bc[2];
+      var bm = new THREE.Mesh(baleGeo, hayMat);
+      var br1 = new THREE.Mesh(baleRingGeo, bandMat);
+      br1.position.x = -0.35;
+      var br2 = new THREE.Mesh(baleRingGeo, bandMat);
+      br2.position.x = 0.35;
+      bGrp.add(bm, br1, br2);
+      grassRoot.add(bGrp);
+    }
+
+    // 5. Distant spinning farm windmill perched on the golden wheat ridge!
+    var wmGrp = new THREE.Group();
+    var wmX = 11.5;
+    var wmZ = 46.0;
+    var wmY = wheatTerrainHeight(wmX, wmZ);
+    wmGrp.position.set(wmX, wmY - 0.3, wmZ);
+    wmGrp.rotation.y = -0.25;
+    var wmWallMat = new THREE.MeshStandardMaterial({ color: 0xf0e1c4, roughness: 0.82, envMapIntensity: 0.14 });
+    var wmRoofMat = new THREE.MeshStandardMaterial({ color: 0xc94238, roughness: 0.65, envMapIntensity: 0.14 });
+    var wmSailMat = new THREE.MeshStandardMaterial({ color: 0xfff6e4, roughness: 0.78, side: THREE.DoubleSide, envMapIntensity: 0.14 });
+    allPbrMats.push(wmWallMat, wmRoofMat, wmSailMat);
+
+    var tower = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 2.35, 8.2, 10), wmWallMat);
+    tower.position.y = 4.1;
+    var cap = new THREE.Mesh(new THREE.ConeGeometry(1.85, 2.6, 10), wmRoofMat);
+    cap.position.y = 9.4;
+    wmGrp.add(tower, cap);
+
+    var hub = new THREE.Group();
+    hub.position.set(0, 7.6, -1.65);
+    var hubCap = new THREE.Mesh(new THREE.SphereGeometry(0.38, 10, 8), fenceWoodMat);
+    hub.add(hubCap);
+    for (var sIdx = 0; sIdx < 4; sIdx++) {
+      var arm = new THREE.Group();
+      arm.rotation.z = (sIdx * Math.PI) / 2;
+      var spar = new THREE.Mesh(new THREE.BoxGeometry(0.16, 4.4, 0.12), fenceWoodMat);
+      spar.position.y = 2.2;
+      var sail = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 3.4), wmSailMat);
+      sail.position.set(0.42, 2.55, -0.05);
+      arm.add(spar, sail);
+      hub.add(arm);
+    }
+    wmGrp.add(hub);
+    grassRoot.add(wmGrp);
+    windmillBlades = hub;
+  }
+
+  // --- Wind-Swaying Tree Leaves & Drifting Leaf Petals ---
+  var treeLeafUniforms = {
+    uTime: { value: 0 },
+    uWind: { value: 1.0 },
+    uBrightness: { value: 1.0 },
+  };
+  var treeCanopies = [];
+  var driftingLeaves = [];
+  var treeLeavesBuilt = false;
+
+  function buildTreeLeaves(envGrp) {
+    if (treeLeavesBuilt || !envGrp) return;
+    treeLeavesBuilt = true;
+    treeCanopies = [];
+    driftingLeaves = [];
+
+    var lr = seededRand(5512);
+    var leafAnchors = [];
+    var cBox = new THREE.Box3();
+    var cCenter = new THREE.Vector3();
+    var cSize = new THREE.Vector3();
+
+    envGrp.updateMatrixWorld(true);
+    envGrp.traverse(function (o) {
+      if (!o.isMesh || !o.material) return;
+      var mName = (Array.isArray(o.material) ? o.material[0].name : o.material.name) || "";
+      if (mName === "LeafBright" || mName === "LeafWarm" || mName === "PineGreen") {
+        cBox.setFromObject(o);
+        cBox.getCenter(cCenter);
+        cBox.getSize(cSize);
+        if (cSize.y > 0.6 && cCenter.y > 1.2) {
+          treeCanopies.push({
+            obj: o,
+            baseRotZ: o.rotation.z,
+            baseRotX: o.rotation.x,
+            phase: lr() * Math.PI * 2,
+          });
+          var rx = Math.max(0.55, cSize.x * 0.48);
+          var ry = Math.max(0.55, cSize.y * 0.44);
+          var rz = Math.max(0.55, cSize.z * 0.48);
+          var count = mName === "PineGreen" ? 26 : 38;
+          for (var k = 0; k < count; k++) {
+            var theta = lr() * Math.PI * 2;
+            var phi = (lr() - 0.35) * Math.PI * 0.78;
+            var rad = 0.88 + lr() * 0.24;
+            leafAnchors.push({
+              x: cCenter.x + Math.cos(theta) * Math.cos(phi) * rx * rad,
+              y: cCenter.y + Math.sin(phi) * ry * rad,
+              z: cCenter.z + Math.sin(theta) * Math.cos(phi) * rz * rad,
+              rotX: (lr() - 0.5) * 1.1,
+              rotY: lr() * Math.PI * 2,
+              rotZ: (lr() - 0.5) * 1.1,
+              scale: 0.75 + lr() * 0.65,
+              warm: mName === "LeafWarm" ? 1 : mName === "PineGreen" ? 2 : 0,
+            });
+          }
+        }
+      }
+    });
+
+    if (leafAnchors.length > 0) {
+      // Crisp organic diamond-oval leaf blade geometry
+      var lPos = new Float32Array([
+        0, 0, 0,  -0.13, 0.14, 0.03,  0.13, 0.14, -0.03,
+        -0.13, 0.14, 0.03,  0, 0.34, 0.05,  0.13, 0.14, -0.03,
+      ]);
+      var lUv = new Float32Array([0.5, 0, 0, 0.45, 1, 0.45, 0, 0.45, 0.5, 1, 1, 0.45]);
+      var lGeo = new THREE.BufferGeometry();
+      lGeo.setAttribute("position", new THREE.BufferAttribute(lPos, 3));
+      lGeo.setAttribute("uv", new THREE.BufferAttribute(lUv, 2));
+      lGeo.computeVertexNormals();
+
+      var lMat = new THREE.ShaderMaterial({
+        uniforms: treeLeafUniforms,
+        side: THREE.DoubleSide,
+        vertexShader:
+          "uniform float uTime; uniform float uWind;" +
+          "varying vec3 vColor; varying float vTip;" +
+          "void main(){" +
+          "  vTip = uv.y;" +
+          "  vColor = instanceColor;" +
+          "  vec4 wb = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);" +
+          "  float ph = wb.x * 0.7 + wb.z * 0.5 + wb.y * 0.9;" +
+          "  float flutter = sin(uTime * 3.8 * uWind + ph * 2.1) * 0.13 * vTip;" +
+          "  float branchSway = sin(uTime * 1.65 * uWind - wb.x * 0.12 - wb.z * 0.14) * 0.18 * uWind;" +
+          "  vec4 wp = instanceMatrix * vec4(position, 1.0);" +
+          "  wp.x += branchSway + flutter;" +
+          "  wp.y += cos(uTime * 3.1 * uWind + ph) * 0.06 * vTip;" +
+          "  wp.z += branchSway * 0.55 - flutter * 0.6;" +
+          "  gl_Position = projectionMatrix * viewMatrix * wp;" +
+          "}",
+        fragmentShader:
+          "uniform float uBrightness; varying vec3 vColor; varying float vTip;" +
+          "void main(){" +
+          "  vec3 col = vColor * (0.82 + vTip * 0.34) * uBrightness;" +
+          "  gl_FragColor = vec4(col, 1.0);" +
+          "}",
+      });
+
+      var leafMesh = new THREE.InstancedMesh(lGeo, lMat, leafAnchors.length);
+      var lDummy = new THREE.Object3D();
+      var lCol = new THREE.Color();
+      var brightPal = [0x46a636, 0x62c444, 0x82da50, 0x3b8f2d];
+      var warmPal = [0x6ab838, 0x9ed446, 0xd4cc48, 0x56a432];
+      var pinePal = [0x266c38, 0x348244, 0x459852];
+      for (var li = 0; li < leafAnchors.length; li++) {
+        var la = leafAnchors[li];
+        lDummy.position.set(la.x, la.y, la.z);
+        lDummy.rotation.set(la.rotX, la.rotY, la.rotZ);
+        lDummy.scale.set(la.scale, la.scale, la.scale);
+        lDummy.updateMatrix();
+        leafMesh.setMatrixAt(li, lDummy.matrix);
+        var pal = la.warm === 1 ? warmPal : la.warm === 2 ? pinePal : brightPal;
+        lCol.setHex(pal[li % pal.length]);
+        leafMesh.setColorAt(li, lCol);
+      }
+      leafMesh.instanceMatrix.needsUpdate = true;
+      if (leafMesh.instanceColor) leafMesh.instanceColor.needsUpdate = true;
+      leafMesh.frustumCulled = false;
+      grassRoot.add(leafMesh);
+
+      // 24 gently drifting falling leaves & sunlit petals riding the breeze!
+      var driftGeo = new THREE.PlaneGeometry(0.16, 0.10);
+      var driftCols = [0x78d44a, 0xa8e058, 0xffe066, 0xffa8cc];
+      for (var di = 0; di < 24; di++) {
+        var dMat = new THREE.MeshBasicMaterial({
+          color: driftCols[di % driftCols.length],
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.85,
+        });
+        var dMesh = new THREE.Mesh(driftGeo, dMat);
+        var anchor = leafAnchors[(di * 17) % leafAnchors.length];
+        dMesh.position.set(anchor.x, anchor.y, anchor.z);
+        grassRoot.add(dMesh);
+        driftingLeaves.push({
+          mesh: dMesh,
+          sx: anchor.x,
+          sy: anchor.y,
+          sz: anchor.z,
+          phase: lr() * Math.PI * 2,
+          fallSpeed: 0.35 + lr() * 0.35,
+        });
+      }
+    }
   }
 
   // Animated GLSL Water Shaders (River & Wishing Pool)
@@ -835,6 +1303,8 @@ export function createWorld(container, callbacksOrLabelFn) {
     sunbeamScale: 1.0,
     grassBase: new THREE.Color(TOD_PRESETS.day.grassBase),
     grassTip: new THREE.Color(TOD_PRESETS.day.grassTip),
+    wheatBase: new THREE.Color(TOD_PRESETS.day.wheatBase),
+    wheatTip: new THREE.Color(TOD_PRESETS.day.wheatTip),
   };
 
   var activeNpcs = [];
@@ -974,6 +1444,9 @@ export function createWorld(container, callbacksOrLabelFn) {
             (mt.name === "PlazaCobble" || mt.name === "TerraceCobble" || mt.name === "PlazaMedallion") &&
             wetMaterials.indexOf(mt) < 0
           ) {
+            if (mt.color && (mt.name === "PlazaCobble" || mt.name === "TerraceCobble")) {
+              mt.color.multiplyScalar(0.88);
+            }
             mt.userData = mt.userData || {};
             mt.userData.dryRoughness = typeof mt.roughness === "number" ? mt.roughness : 0.82;
             wetMaterials.push(mt);
@@ -1353,6 +1826,8 @@ export function createWorld(container, callbacksOrLabelFn) {
         while (envRoot.children.length > 0) envRoot.remove(envRoot.children[0]);
         envRoot.add(plazaGroup);
         buildGrassField();
+        buildWheatSea();
+        buildTreeLeaves(plazaGroup);
         clearFxGroup();
         buildSceneMarkers(questStage || 0);
         placeAllNpcs();
@@ -1885,6 +2360,42 @@ export function createWorld(container, callbacksOrLabelFn) {
     grassUniforms.uTipColor.value.copy(envState.grassTip);
     grassUniforms.uLightDir.value.copy(envState.sunPos).normalize();
     grassUniforms.uBrightness.value = 0.72 + envState.hemiInt * 0.34;
+
+    // Endless rolling golden wheat sea uniforms & spinning windmill
+    envState.wheatBase.lerp(tmpCol.setHex(tgt.wheatBase || 0x9e6a16), lk);
+    envState.wheatTip.lerp(tmpCol.setHex(tgt.wheatTip || 0xf7cc46), lk);
+    wheatUniforms.uTime.value = elapsed;
+    wheatUniforms.uWind.value = 1.0 + rainFactor * 1.15;
+    wheatUniforms.uBaseColor.value.copy(envState.wheatBase);
+    wheatUniforms.uTipColor.value.copy(envState.wheatTip);
+    wheatUniforms.uSunColor.value.copy(envState.sunColor);
+    wheatUniforms.uFogColor.value.copy(scene.fog.color);
+    wheatUniforms.uFogDensity.value = envState.fogDensity;
+    wheatUniforms.uBrightness.value = 0.78 + envState.hemiInt * 0.32;
+    if (windmillBlades) {
+      windmillBlades.rotation.z -= dt * (0.55 + rainFactor * 0.55);
+    }
+
+    // Wind-swaying tree canopies, instanced leaf clusters & gently drifting leaves
+    treeLeafUniforms.uTime.value = elapsed;
+    treeLeafUniforms.uWind.value = 1.0 + rainFactor * 1.1;
+    treeLeafUniforms.uBrightness.value = 0.68 + envState.hemiInt * 0.42;
+    var windSwayAmp = 0.032 * (1.0 + rainFactor * 0.9);
+    for (var tc = 0; tc < treeCanopies.length; tc++) {
+      var can = treeCanopies[tc];
+      can.obj.rotation.z = can.baseRotZ + Math.sin(elapsed * 1.55 + can.phase) * windSwayAmp;
+      can.obj.rotation.x = can.baseRotX + Math.cos(elapsed * 1.2 + can.phase * 1.3) * windSwayAmp * 0.65;
+    }
+    for (var dl = 0; dl < driftingLeaves.length; dl++) {
+      var lf = driftingLeaves[dl];
+      var cycle = (elapsed * lf.fallSpeed * 0.24 + lf.phase) % 1.0;
+      lf.mesh.position.set(
+        lf.sx + Math.sin(elapsed * 1.7 + lf.phase) * 1.1 + cycle * 2.2,
+        Math.max(0.15, lf.sy - cycle * (lf.sy - 0.15)),
+        lf.sz + Math.cos(elapsed * 1.4 + lf.phase) * 0.9 + cycle * 1.4
+      );
+      lf.mesh.rotation.set(elapsed * 2.2 + lf.phase, elapsed * 1.5, Math.sin(elapsed * 3.1 + lf.phase) * 0.9);
+    }
 
     // Water shader uniforms
     waterUniforms.uTime.value = elapsed;
