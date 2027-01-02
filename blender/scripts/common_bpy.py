@@ -77,6 +77,9 @@ def make_mat(
     emission_strength=0.0,
     alpha=1.0,
     texture_path=None,
+    normal_path=None,
+    roughness_path=None,
+    normal_strength=0.65,
     uv_scale=(1.0, 1.0),
     repeat=True,
 ):
@@ -104,30 +107,72 @@ def make_mat(
         if "Emission Strength" in bsdf.inputs:
             bsdf.inputs["Emission Strength"].default_value = emission_strength
 
-    if texture_path:
-        if not os.path.isabs(texture_path):
-            texture_path = os.path.join(TEX_DIR, texture_path)
-        if os.path.exists(texture_path):
-            tex = nt.nodes.new("ShaderNodeTexImage")
-            img = bpy.data.images.load(texture_path, check_existing=True)
-            img.pack()
-            tex.image = img
-            tex.extension = "REPEAT" if repeat else "EXTEND"
-            if uv_scale != (1.0, 1.0):
-                tc = nt.nodes.new("ShaderNodeTexCoord")
-                mp = nt.nodes.new("ShaderNodeMapping")
-                mp.inputs["Scale"].default_value = (uv_scale[0], uv_scale[1], 1.0)
-                nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
-                nt.links.new(mp.outputs["Vector"], tex.inputs["Vector"])
-            nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
-            if emission is not None and emission_strength > 0.0 and "Emission Color" in bsdf.inputs:
-                nt.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
-            if alpha >= 0.99 and texture_path.endswith(("sign_police_crest.png", "sign_police_emblem.png", "mat_new.png", "church_lamu_medallion.png")):
-                nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
-                mat.blend_method = "CLIP"
-            elif alpha < 0.99:
-                bsdf.inputs["Alpha"].default_value = alpha
-                mat.blend_method = "BLEND"
+    mapping_out = None
+    if uv_scale != (1.0, 1.0) and (texture_path or normal_path or roughness_path):
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (uv_scale[0], uv_scale[1], 1.0)
+        nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+        mapping_out = mp.outputs["Vector"]
+
+    def _resolve(p):
+        if not p:
+            return None
+        fp = p if os.path.isabs(p) else os.path.join(TEX_DIR, p)
+        return fp if os.path.exists(fp) else None
+
+    col_fp = _resolve(texture_path)
+    if col_fp:
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        img = bpy.data.images.load(col_fp, check_existing=True)
+        img.pack()
+        tex.image = img
+        tex.extension = "REPEAT" if repeat else "EXTEND"
+        if mapping_out is not None:
+            nt.links.new(mapping_out, tex.inputs["Vector"])
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+        if emission is not None and emission_strength > 0.0 and "Emission Color" in bsdf.inputs:
+            nt.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
+        if alpha >= 0.99 and col_fp.endswith(("sign_police_crest.png", "sign_police_emblem.png", "mat_new.png", "church_lamu_medallion.png")):
+            nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
+            mat.blend_method = "CLIP"
+        elif alpha < 0.99:
+            bsdf.inputs["Alpha"].default_value = alpha
+            mat.blend_method = "BLEND"
+
+    rough_fp = _resolve(roughness_path)
+    if rough_fp:
+        rtex = nt.nodes.new("ShaderNodeTexImage")
+        rimg = bpy.data.images.load(rough_fp, check_existing=True)
+        try:
+            rimg.colorspace_settings.name = "Non-Color"
+        except Exception:
+            pass
+        rimg.pack()
+        rtex.image = rimg
+        rtex.extension = "REPEAT" if repeat else "EXTEND"
+        if mapping_out is not None:
+            nt.links.new(mapping_out, rtex.inputs["Vector"])
+        nt.links.new(rtex.outputs["Color"], bsdf.inputs["Roughness"])
+
+    norm_fp = _resolve(normal_path)
+    if norm_fp:
+        ntex = nt.nodes.new("ShaderNodeTexImage")
+        nimg = bpy.data.images.load(norm_fp, check_existing=True)
+        try:
+            nimg.colorspace_settings.name = "Non-Color"
+        except Exception:
+            pass
+        nimg.pack()
+        ntex.image = nimg
+        ntex.extension = "REPEAT" if repeat else "EXTEND"
+        if mapping_out is not None:
+            nt.links.new(mapping_out, ntex.inputs["Vector"])
+        nmap = nt.nodes.new("ShaderNodeNormalMap")
+        nmap.inputs["Strength"].default_value = normal_strength
+        nt.links.new(ntex.outputs["Color"], nmap.inputs["Color"])
+        nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+
     return mat
 
 

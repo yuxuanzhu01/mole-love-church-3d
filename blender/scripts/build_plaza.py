@@ -48,22 +48,54 @@ from common_bpy import (
 
 def make_materials():
     m = {}
-    # Exterior plaza & architecture
-    m["cobble"] = make_mat("PlazaCobble", (0.93, 0.85, 0.72), roughness=0.82, texture_path="cobble_plaza.png", uv_scale=(9, 6))
-    m["cobble_terrace"] = make_mat("TerraceCobble", (0.94, 0.87, 0.74), roughness=0.82, texture_path="cobble_plaza.png", uv_scale=(6, 3))
+    # Exterior plaza & architecture (Next-Gen Miniature PBR with Normal + Roughness maps!)
+    m["cobble"] = make_mat(
+        "PlazaCobble", (0.93, 0.85, 0.72), roughness=0.82,
+        texture_path="cobble_plaza.png", normal_path="cobble_plaza_normal.png", roughness_path="cobble_plaza_rough.png",
+        normal_strength=0.85, uv_scale=(9, 6),
+    )
+    m["cobble_terrace"] = make_mat(
+        "TerraceCobble", (0.94, 0.87, 0.74), roughness=0.82,
+        texture_path="cobble_plaza.png", normal_path="cobble_plaza_normal.png", roughness_path="cobble_plaza_rough.png",
+        normal_strength=0.82, uv_scale=(6, 3),
+    )
     m["medallion"] = make_mat("PlazaMedallion", (0.95, 0.90, 0.78), roughness=0.68, texture_path="plaza_medallion.png", repeat=False)
     m["grass"] = make_mat("GrassBright", (0.38, 0.74, 0.28), roughness=0.88)
     m["grass_dark"] = make_mat("GrassHedge", (0.24, 0.56, 0.20), roughness=0.85)
     m["grass_hill"] = make_mat("HillOlive", (0.48, 0.70, 0.34), roughness=0.92)
     m["grass_pine"] = make_mat("PineGreen", (0.18, 0.48, 0.24), roughness=0.86)
-    m["stone_light"] = make_mat("StoneLight", (0.78, 0.77, 0.73), roughness=0.76)
-    m["stone_cream"] = make_mat("BalustradeCream", (0.95, 0.93, 0.88), roughness=0.58)
+    m["stone_light"] = make_mat(
+        "StoneLight", (0.78, 0.77, 0.73), roughness=0.76,
+        normal_path="stucco_plaster_normal.png", roughness_path="stucco_plaster_rough.png",
+        normal_strength=0.38, uv_scale=(3.0, 3.0),
+    )
+    m["stone_cream"] = make_mat(
+        "BalustradeCream", (0.95, 0.93, 0.88), roughness=0.62,
+        normal_path="stucco_plaster_normal.png", roughness_path="stucco_plaster_rough.png",
+        normal_strength=0.32, uv_scale=(2.5, 2.5),
+    )
     m["stone_cap"] = make_mat("BalustradeCap", (0.98, 0.96, 0.92), roughness=0.52)
     m["stone_mid"] = make_mat("StoneMid", (0.58, 0.61, 0.64), roughness=0.78)
-    m["stone_blocks"] = make_mat("WallStoneBlocks", (0.62, 0.68, 0.76), roughness=0.76, texture_path="wall_stone_blocks.png", uv_scale=(2.2, 2.0))
-    m["stucco_white"] = make_mat("StuccoWhite", (0.96, 0.95, 0.92), roughness=0.68)
-    m["wall_cream"] = make_mat("WallCream", (0.95, 0.89, 0.76), roughness=0.72)
-    m["wall_tan"] = make_mat("WallTan", (0.86, 0.68, 0.42), roughness=0.72)
+    m["stone_blocks"] = make_mat(
+        "WallStoneBlocks", (0.62, 0.68, 0.76), roughness=0.76,
+        texture_path="wall_stone_blocks.png", normal_path="wall_stone_blocks_normal.png", roughness_path="wall_stone_blocks_rough.png",
+        normal_strength=0.90, uv_scale=(2.2, 2.0),
+    )
+    m["stucco_white"] = make_mat(
+        "StuccoWhite", (0.96, 0.95, 0.92), roughness=0.72,
+        normal_path="stucco_plaster_normal.png", roughness_path="stucco_plaster_rough.png",
+        normal_strength=0.40, uv_scale=(4.0, 4.0),
+    )
+    m["wall_cream"] = make_mat(
+        "WallCream", (0.95, 0.89, 0.76), roughness=0.74,
+        normal_path="stucco_plaster_normal.png", roughness_path="stucco_plaster_rough.png",
+        normal_strength=0.40, uv_scale=(4.0, 4.0),
+    )
+    m["wall_tan"] = make_mat(
+        "WallTan", (0.86, 0.68, 0.42), roughness=0.74,
+        normal_path="stucco_plaster_normal.png", roughness_path="stucco_plaster_rough.png",
+        normal_strength=0.42, uv_scale=(4.0, 4.0),
+    )
     m["marble_gold"] = make_mat("BankMarbleGold", (0.96, 0.90, 0.74), roughness=0.42)
     m["wood_warm"] = make_mat("WoodWarm", (0.68, 0.42, 0.20), roughness=0.68)
     m["wood_light"] = make_mat("WoodLight", (0.82, 0.58, 0.30), roughness=0.66)
@@ -72,12 +104,24 @@ def make_materials():
     m["leaf1"] = make_mat("LeafBright", (0.28, 0.70, 0.22), roughness=0.74)
     m["leaf2"] = make_mat("LeafWarm", (0.42, 0.78, 0.26), roughness=0.74)
     m["roof_blue"] = make_mat("RoofBlue", (0.20, 0.49, 0.82), roughness=0.52)
-    m["roof_blue_shingle"] = make_mat("RoofBlueShingle", (0.24, 0.54, 0.86), roughness=0.50, texture_path="roof_shingles_blue.png", uv_scale=(3.5, 2.2))
+    m["roof_blue_shingle"] = make_mat(
+        "RoofBlueShingle", (0.24, 0.54, 0.86), roughness=0.52,
+        texture_path="roof_shingles_blue.png", normal_path="roof_shingles_blue_normal.png", roughness_path="roof_shingles_blue_rough.png",
+        normal_strength=0.92, uv_scale=(3.5, 2.2),
+    )
     m["roof_blue_l"] = make_mat("RoofBlueLight", (0.34, 0.64, 0.92), roughness=0.52)
     m["roof_green"] = make_mat("RoofChurchGreen", (0.16, 0.64, 0.30), roughness=0.55)
-    m["roof_green_shingle"] = make_mat("RoofGreenShingle", (0.20, 0.68, 0.32), roughness=0.52, texture_path="roof_shingles_green.png", uv_scale=(3.0, 2.0))
+    m["roof_green_shingle"] = make_mat(
+        "RoofGreenShingle", (0.20, 0.68, 0.32), roughness=0.52,
+        texture_path="roof_shingles_green.png", normal_path="roof_shingles_green_normal.png", roughness_path="roof_shingles_green_rough.png",
+        normal_strength=0.92, uv_scale=(3.0, 2.0),
+    )
     m["roof_red"] = make_mat("RoofApseRed", (0.80, 0.24, 0.20), roughness=0.54)
-    m["roof_red_shingle"] = make_mat("RoofRedShingle", (0.84, 0.30, 0.22), roughness=0.50, texture_path="roof_shingles_red.png", uv_scale=(3.2, 2.2))
+    m["roof_red_shingle"] = make_mat(
+        "RoofRedShingle", (0.84, 0.30, 0.22), roughness=0.50,
+        texture_path="roof_shingles_red.png", normal_path="roof_shingles_red_normal.png", roughness_path="roof_shingles_red_rough.png",
+        normal_strength=0.92, uv_scale=(3.2, 2.2),
+    )
     m["roof_tan"] = make_mat("RoofGuideTan", (0.88, 0.58, 0.20), roughness=0.52)
     m["gold"] = make_mat("GoldShiny", (0.98, 0.78, 0.20), roughness=0.25, metallic=0.82)
     m["silver"] = make_mat("SilverMetal", (0.82, 0.86, 0.90), roughness=0.30, metallic=0.78)
