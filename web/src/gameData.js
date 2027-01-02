@@ -147,12 +147,15 @@ export function getGroundHeight(sceneId, x, z) {
   // 5. East-side wooden arch bridge over the stream (小桥流水)
   if (x >= 24.2 && x <= 30.0 && z >= -0.25 && z <= 2.85) {
     var u = clamp01((x - 24.2) / 5.8);
-    return 0.35 * (1.0 - u) + 0.25 * u + 0.75 * Math.sin(Math.PI * u);
+    return 0.35 * (1.0 - u) + 0.28 * u + 0.75 * Math.sin(Math.PI * u);
   }
 
-  // 6. East riverbank meadow beyond bridge
+  // 6. East riverbank bridge landing & meadow beyond bridge
+  if (x > 30.0 && x <= 32.1 && z >= -0.9 && z <= 3.5) {
+    return 0.28;
+  }
   if (x > 30.0) {
-    return 0.25;
+    return x >= 32.15 && z >= -7.7 && z <= 10.3 ? 0.25 : 0.22;
   }
 
   // 7. Church courtyard & sanctuary base floor + front courtyard steps

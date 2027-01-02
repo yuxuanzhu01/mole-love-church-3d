@@ -347,10 +347,10 @@ def build_ground_and_terrace(m, col):
     add_floor_plane("base_meadow_deep", (2.0, -0.44, -8.0), 210, 175, m["grass_hill"], col)
     # West meadow grass surrounding plaza & behind buildings (stops cleanly before river at x = 24.25)
     add_floor_plane("west_meadow", (-12.85, -0.08, -8.0), 74.2, 150.0, m["grass_hill"], col)
-    # East Castle meadow across the river (starts cleanly at x = 29.8, y = 0.25 at bridge landing!)
-    add_box("east_castle_meadow", (42.4, -0.08, -2.0), (25.2, 0.66, 100.0), m["grass_hill"], col)
-    add_box("east_bridge_landing", (30.9, 0.125, 1.3), (2.4, 0.25, 4.4), m["cobble_terrace"], col, bevel=0.03)
-    add_floor_plane("east_meadow_lawn", (34.4, 0.26, 1.3), 7.5, 18.0, m["grass"], col)
+    # East Castle meadow across the river (y_top=0.22, cleanly separated from landing y_top=0.28 & lawn y=0.25!)
+    add_box("east_castle_meadow", (42.4, -0.11, -2.0), (25.2, 0.66, 100.0), m["grass_hill"], col)
+    add_box("east_bridge_landing", (30.9, 0.14, 1.3), (2.4, 0.28, 4.4), m["cobble_terrace"], col, bevel=0.03)
+    add_floor_plane("east_meadow_lawn", (35.85, 0.25, 1.3), 7.4, 18.0, m["grass"], col)
 
     # Main cobblestone plaza (x in [-26.2, 24.35], z in [-10.0, 14.2]) + riverfront embankment curb south of bridge!
     add_floor_plane("plaza_ground", (-0.925, 0.0, 2.1), 50.55, 24.2, m["cobble"], col)
@@ -908,16 +908,16 @@ def build_mole_bank(m, col):
             add_sphere(f"bank_riv_{rx:.1f}_{ry}", (rx, ry, 2.32), 0.065, m["gold"], segs=7, rings=5, col=col, parent=grp)
 
     for px in (-1.52, 1.52):
-        add_box(f"bank_pil_b_{px:.1f}", (px, 0.22, 2.32), (0.46, 0.44, 0.40), m["marble_gold"], col, grp)
-        add_cyl(f"bank_pil_s_{px:.1f}", (px, 1.24, 2.34), 0.16, 1.68, m["marble_gold"], verts=10, col=col, parent=grp)
-        add_box(f"bank_pil_c_{px:.1f}", (px, 2.12, 2.34), (0.44, 0.20, 0.40), m["gold"], col, grp)
+        add_box(f"bank_pil_b_{px:.1f}", (px, 0.22, 2.26), (0.46, 0.44, 0.28), m["marble_gold"], col, grp)
+        add_cyl(f"bank_pil_s_{px:.1f}", (px, 1.24, 2.26), 0.15, 1.68, m["marble_gold"], verts=10, col=col, parent=grp)
+        add_box(f"bank_pil_c_{px:.1f}", (px, 2.12, 2.26), (0.44, 0.20, 0.28), m["gold"], col, grp)
 
-    add_cyl("bank_coin_rim", (0.0, 3.58, 2.38), 1.02, 0.24, m["gold"], verts=20, col=col, parent=grp, rot_xyz=(math.pi / 2.0, 0, 0))
-    add_cyl("bank_coin_in", (0.0, 3.58, 2.48), 0.80, 0.10, m["red_bold"], verts=18, col=col, parent=grp, rot_xyz=(math.pi / 2.0, 0, 0))
-    add_star_3d("bank_coin_star", (0.0, 3.58, 2.58), 0.52, m["lamu_yellow"], col, grp)
+    add_cyl("bank_coin_rim", (0.0, 3.88, 2.38), 0.86, 0.20, m["gold"], verts=24, col=col, parent=grp, rot_xyz=(math.pi / 2.0, 0, 0))
+    add_cyl("bank_coin_in", (0.0, 3.88, 2.52), 0.66, 0.08, m["red_bold"], verts=20, col=col, parent=grp, rot_xyz=(math.pi / 2.0, 0, 0))
+    add_star_3d("bank_coin_star", (0.0, 3.88, 2.66), 0.44, m["lamu_yellow"], col, grp)
 
-    add_box("bank_sign_back", (0.0, 2.40, 2.42), (3.46, 1.08, 0.12), m["wood_dark"], col, grp)
-    add_sign_plane("bank_sign", (0.0, 2.40, 2.50), 3.34, 0.98, m["sig_bank"], col=col, parent=grp)
+    add_box("bank_sign_back", (0.0, 2.38, 2.48), (3.46, 1.06, 0.12), m["wood_dark"], col, grp)
+    add_sign_plane("bank_sign", (0.0, 2.38, 2.57), 3.34, 0.96, m["sig_bank"], col=col, parent=grp)
 
     for i in range(3):
         add_star_3d(f"bank_star_{i}", (-2.80, 1.85 + i * 0.75, 2.28), 0.32, m["red_bold"], col, grp)
@@ -1013,13 +1013,11 @@ def build_heart_church(m, col):
     add_box("ch_plinth_l", (x0 - 0.22, y0 + 0.34, cz), (0.20, 0.68, 16.0), m["sky_rail"], col, grp)
     add_box("ch_plinth_r", (x1 + 0.22, y0 + 0.34, cz), (0.20, 0.68, 16.0), m["sky_rail"], col, grp)
 
-    # Projecting stepped stone corner buttresses & lush ivy garlands framing iconic cathedral facade!
+    # Projecting stepped stone corner buttresses framing clean white cathedral facade
     for side, bx in (("L", x0 - 0.34), ("R", x1 + 0.34)):
         add_box(f"ch_but_lo_{side}", (bx, y0 + 1.50, z1 + 0.10), (0.54, 3.00, 0.70), m["stone_cream"], col, grp, bevel=0.04)
         add_box(f"ch_but_hi_{side}", (bx + (0.06 if side == "L" else -0.06), y0 + 3.95, z1 + 0.10), (0.38, 1.95, 0.54), m["stone_cream"], col, grp)
         add_box(f"ch_but_cap_{side}", (bx, y0 + 3.02, z1 + 0.10), (0.60, 0.14, 0.76), m["stone_cap"], col, grp)
-    for idx, ix in enumerate((11.75, 15.35, 19.05, 22.65)):
-        add_leaf_cluster(f"ch_ivy_{idx}", (ix, y0 + 3.35, z1 + 0.30), 22, (0.24, 4.4, 0.18), 0.32, m["leaf1"] if idx % 2 == 0 else m["leaf2"], col=col, parent=grp, seed=30 + idx, shape="garland_v")
 
     # Small decorative red-roofed sacristy alcove tucked cleanly at front-right corner (z in [-6.7, -4.5], clear of windows & river curb!)
     add_box("ch_apse_body", (23.60, y0 + 1.30, -5.60), (1.35, 2.60, 2.15), m["wall_tan"], col, grp, bevel=0.06)
@@ -1030,11 +1028,6 @@ def build_heart_church(m, col):
     add_arch_molding("ch_door_mold", (cx, y0, z1 + 0.22), 2.74, 2.98, 0.72, 0.28, 0.22, m["stone_cream"], segs=12, col=col, parent=grp)
     add_hinged_door("anim_door_church_L", (15.90, y0, z1), 1.28, 2.98, "left", m["wood_dark"], m["wood_warm"], m["gold"], thickness=0.12, col=col, parent=grp)
     add_hinged_door("anim_door_church_R", (18.50, y0, z1), 1.28, 2.98, "right", m["wood_dark"], m["wood_warm"], m["gold"], thickness=0.12, col=col, parent=grp)
-
-    # Curved 3D RESCUE Ribbon Banner + Twin Sculpted Pink Bows above entrance!
-    add_curved_banner("ch_rescue_arch", (cx, 4.25, z1 + 0.56), 4.40, 1.05, 0.58, 0.22, m["sig_rescue"], m["red_bold"], segs=12, col=col, parent=grp)
-    add_ribbon_bow("ch_bow_l", (cx - 2.26, 4.05, z1 + 0.72), 1.08, m["pink_bow"], m["pink_bow"], col, grp, rot_y=0.18)
-    add_ribbon_bow("ch_bow_r", (cx + 2.26, 4.05, z1 + 0.72), 1.08, m["pink_bow"], m["pink_bow"], col, grp, rot_y=-0.18)
 
     # Silver Belfry Arch + Animated & CLICKABLE Golden Church Bell (`anim_church_bell` -> `interact_church_bell`)!
     add_arch_molding("ch_belfry_stone", (cx, 5.45, z1 + 0.08), 2.45, 1.25, 0.96, 0.32, 0.22, m["stone_cream"], segs=10, col=col, parent=grp)
@@ -1298,7 +1291,7 @@ def build_midground_props(m, col):
         ("planter_3", (12.30, 0.0, 4.35), 0.54, 203),
         ("planter_4", (22.10, 0.0, 4.35), 0.54, 204),
         ("planter_5", (-3.05, 0.0, 7.85), 0.52, 205),
-        ("planter_6", (30.7, 0.25, 3.10), 0.52, 206),
+        ("planter_6", (30.7, 0.28, 3.10), 0.52, 206),
     ):
         add_flower_planter(pl_name, pl_pos, m["stone_cream"], m["leaf1"], fl_mats, radius=pl_r, col=col, seed=pl_seed)
 
@@ -1458,13 +1451,13 @@ def build_river_and_bridge(m, col):
 
 def build_framing_and_backdrop(m, col):
     """Foreground framing trees, signposts, 3-layer rolling foothills & snow-capped Mole Mountains, distant Mole Castle & clouds."""
-    # Framing cartoon trees (positioned so EVERY building window has scenic views!)
-    add_tree("left_hero_tree", (-25.4, 0.0, 1.8), m["trunk"], m["leaf1"], m["leaf2"], scale=1.65, col=col, flower_mat=m["pink_bow"])
-    add_tree("fg_tree_left", (-24.4, 0.0, 7.8), m["trunk"], m["leaf2"], m["leaf1"], scale=1.45, col=col, flower_mat=m["lamu_yellow"])
-    add_tree("fg_tree_right", (30.2, 0.25, 10.6), m["trunk"], m["leaf1"], m["leaf2"], scale=1.28, col=col, flower_mat=m["pink_bow"])
-    add_tree("bg_tree_left", (-27.4, 0.9, -11.5), m["trunk"], m["leaf2"], m["leaf1"], scale=1.35, col=col, flower_mat=m["pink_bow"])
-    add_tree("east_bank_tree", (32.0, 0.25, -2.8), m["trunk"], m["leaf1"], m["leaf2"], scale=1.38, col=col, flower_mat=m["lamu_yellow"])
-    add_tree("east_bank_tree2", (32.8, 0.25, 5.8), m["trunk"], m["leaf2"], m["leaf1"], scale=1.30, col=col, flower_mat=m["pink_bow"])
+    # Framing cartoon trees (generous clearance from Police Station west wall x=-24.8 & window z=-11.5!)
+    add_tree("left_hero_tree", (-28.6, 0.0, 2.2), m["trunk"], m["leaf1"], m["leaf2"], scale=1.55, col=col, flower_mat=m["pink_bow"])
+    add_tree("fg_tree_left", (-27.0, 0.0, 8.6), m["trunk"], m["leaf2"], m["leaf1"], scale=1.42, col=col, flower_mat=m["lamu_yellow"])
+    add_tree("fg_tree_right", (30.2, 0.22, 10.6), m["trunk"], m["leaf1"], m["leaf2"], scale=1.28, col=col, flower_mat=m["pink_bow"])
+    add_tree("bg_tree_left", (-30.8, 0.9, -15.6), m["trunk"], m["leaf2"], m["leaf1"], scale=1.35, col=col, flower_mat=m["pink_bow"])
+    add_tree("east_bank_tree", (32.0, 0.22, -2.8), m["trunk"], m["leaf1"], m["leaf2"], scale=1.38, col=col, flower_mat=m["lamu_yellow"])
+    add_tree("east_bank_tree2", (32.8, 0.22, 5.8), m["trunk"], m["leaf2"], m["leaf1"], scale=1.30, col=col, flower_mat=m["pink_bow"])
 
     # Low flowering bushes & curb stones framing front plaza edges
     for i, (bx, bz) in enumerate([(-22.5, 11.2), (-20.5, 11.8), (20.4, 11.6), (22.4, 10.8)]):
@@ -1477,7 +1470,7 @@ def build_framing_and_backdrop(m, col):
     add_box("sg_l_board", (0, 1.48, 0.08), (1.75, 0.62, 0.12), m["wood_light"], col, sg_l, bevel=0.03)
     add_sign_plane("sg_l_face", (0, 1.48, 0.15), 1.66, 0.56, m["sig_farm"], col=col, parent=sg_l)
 
-    sg_r = add_empty("signpost_castle", (30.5, 0.25, -0.55), col, rot_y=-0.32)
+    sg_r = add_empty("signpost_castle", (30.5, 0.28, -0.55), col, rot_y=-0.32)
     add_cyl("sg_r_pole", (0, 0.85, 0), 0.10, 1.7, m["wood_warm"], verts=8, col=col, parent=sg_r)
     add_box("sg_r_board", (0, 1.48, 0.08), (1.75, 0.62, 0.12), m["wood_light"], col, sg_r, bevel=0.03)
     add_sign_plane("sg_r_face", (0, 1.48, 0.15), 1.66, 0.56, m["sig_castle"], col=col, parent=sg_r)
