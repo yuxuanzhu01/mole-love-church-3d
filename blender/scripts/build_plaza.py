@@ -48,17 +48,9 @@ from common_bpy import (
 
 def make_materials():
     m = {}
-    # Exterior plaza & architecture (Next-Gen Miniature PBR with Normal + Roughness maps!)
-    m["cobble"] = make_mat(
-        "PlazaCobble", (0.93, 0.85, 0.72), roughness=0.82,
-        texture_path="cobble_plaza.png", normal_path="cobble_plaza_normal.png", roughness_path="cobble_plaza_rough.png",
-        normal_strength=0.85, uv_scale=(9, 6),
-    )
-    m["cobble_terrace"] = make_mat(
-        "TerraceCobble", (0.94, 0.87, 0.74), roughness=0.82,
-        texture_path="cobble_plaza.png", normal_path="cobble_plaza_normal.png", roughness_path="cobble_plaza_rough.png",
-        normal_strength=0.82, uv_scale=(6, 3),
-    )
+    # Exterior plaza & architecture (original cobblestone + upgraded PBR roofs & walls!)
+    m["cobble"] = make_mat("PlazaCobble", (0.93, 0.85, 0.72), roughness=0.82, texture_path="cobble_plaza.png", uv_scale=(9, 6))
+    m["cobble_terrace"] = make_mat("TerraceCobble", (0.94, 0.87, 0.74), roughness=0.82, texture_path="cobble_plaza.png", uv_scale=(6, 3))
     m["medallion"] = make_mat("PlazaMedallion", (0.95, 0.90, 0.78), roughness=0.68, texture_path="plaza_medallion.png", repeat=False)
     m["grass"] = make_mat("GrassBright", (0.38, 0.74, 0.28), roughness=0.88)
     m["grass_dark"] = make_mat("GrassHedge", (0.24, 0.56, 0.20), roughness=0.85)
